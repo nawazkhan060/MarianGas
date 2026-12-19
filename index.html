@@ -484,6 +484,7 @@
       heroInner.innerHTML = DATA.heroSlides
         .map((slide, idx) => `
           <div class="carousel-item hero-slide-item ${idx === 0 ? "active" : ""}">
+            <img src="${safe(slide.image)}" class="hero-slide-bg" alt="" aria-hidden="true">
             <img src="${safe(slide.image)}" class="hero-slide-img" alt="${slide.title}">
             <div class="hero-overlay">
               <div class="container">
