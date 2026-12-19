@@ -17,6 +17,7 @@ window.MARIAN_DATA = {
     whatsappNumber: "919370707073",
     email: "marianfrancis15@gmail.com",
     instagramUrl: "https://www.instagram.com/mariangaspartandsolutions?avpt=cHNod3FrdjR6OTJ3&utm_source=qr",
+    mapsUrl: "https://maps.app.goo.gl/ZNeXJiB9wAdpqo8M6",
     gases: ["LPG", "O₂", "N₂", "Air"]
   },
 

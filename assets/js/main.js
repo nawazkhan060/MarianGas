@@ -75,10 +75,10 @@
       <div class="top-utility-bar py-2 d-none d-lg-block">
         <div class="container d-flex justify-content-between align-items-center">
           <div class="d-flex align-items-center gap-2">
-            <span class="top-bar-pill">
+            <a href="${DATA.company.mapsUrl}" target="_blank" rel="noopener" class="top-bar-pill">
               <i class="bi bi-geo-alt-fill text-danger"></i>
               <span>Mohan Nagar, Nagpur - 440001</span>
-            </span>
+            </a>
             <a href="mailto:${DATA.company.email}" class="top-bar-pill">
               <i class="bi bi-envelope-fill text-danger"></i>
               <span>${DATA.company.email}</span>
@@ -202,7 +202,7 @@
               <ul class="list-unstyled d-flex flex-column gap-3 footer-text-bright mb-0 align-items-center align-items-md-start" style="font-size: 0.95rem;">
                 <li class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-2 gap-md-3">
                   <i class="bi bi-geo-alt-fill text-danger mt-md-1 fs-5"></i>
-                  <span style="line-height: 1.6;">${DATA.company.address}</span>
+                  <a href="${DATA.company.mapsUrl}" target="_blank" rel="noopener" class="footer-text-bright text-decoration-none" style="line-height: 1.6;">${DATA.company.address}</a>
                 </li>
                 <li class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-2 gap-md-3">
                   <i class="bi bi-telephone-fill text-danger mt-md-1 fs-5"></i>
