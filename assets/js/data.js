@@ -23,28 +23,28 @@ window.MARIAN_DATA = {
 
   heroSlides: [
     {
+      image: "installations/heero.jpeg",
+      badge: "Turnkey Vaporizer Systems",
+      title: "DRI-X Dry Electric LPG Vaporizer & Gas Train Installation",
+      subtitle: "Wall-mounted dry vaporizer with pressure regulation, liquid trap and multi-outlet LPG header."
+    },
+    {
+      image: "installations/hero.jpeg",
+      badge: "Hot Mix Plant Burner Systems",
+      title: "Hot Mix Plant Rotary Drum LPG Burner & Gas Train",
+      subtitle: "LPG gas train, burner and blower engineered for heating asphalt in the rotary drum."
+    },
+    {
+      image: "installations/IMG_20170616_161604.jpg",
+      badge: "Industrial Burner Systems",
+      title: "High-Velocity Multi-Burner LPG Heating Line",
+      subtitle: "Synchronized multi-burner LPG heating with air-gas ratio control."
+    },
+    {
       image: "installations/DSC03544.JPG",
       badge: "Turnkey Hot Mix Plant Systems",
       title: "Hot Mix Plant Bulk LPG Bank & Rotary Drum Burner",
-      subtitle: "Complete LPG cylinder bank, vaporizer, gas train and burner engineered for heating asphalt in the rotary drum.",
-      ctaText: "Explore Products",
-      ctaHref: "products.html"
-    },
-    {
-      image: "installations/vhm gas train.jpg",
-      badge: "2,800+ Successful Installations",
-      title: "Custom Industrial Gas Trains & Pressure Regulating Skids",
-      subtitle: "End-to-end design, fabrication, and commissioning of LPG, O₂, N₂ and Compressed Air pipeline systems.",
-      ctaText: "View Installations",
-      ctaHref: "installations.html"
-    },
-    {
-      image: "installations/WhatsApp Image 2026-08-01 at 5.16.44 PM.jpeg",
-      badge: "25+ Years Industrial Experience",
-      title: "425 kg Jumbo LOT Cylinder Bank & Twin Vaporizer Installation",
-      subtitle: "Full-scale bulk LPG installation with QRC couplings, twin vaporizers and covered cylinder shed.",
-      ctaText: "Request Consultation",
-      ctaHref: "contact.html"
+      subtitle: "Complete LPG cylinder bank, vaporizer, gas train and burner engineered for heating asphalt in the rotary drum."
     }
   ],
 
@@ -85,6 +85,20 @@ window.MARIAN_DATA = {
     { name: "Leak Detection System", category: "Automation & Metering" }
   ],
 
+  productCategories: [
+    "Vaporizers & Manifolds",
+    "Regulators",
+    "Valves",
+    "Flow Meters & Gauges",
+    "Hoses & Pigtails",
+    "Adapters & Couplings",
+    "Pipe Fittings & Unions",
+    "Filters, Strainers & Safety",
+    "Burners",
+    "Laboratory Gas Equipment",
+    "Automation & Controls"
+  ],
+
   products: [
     // Vaporizers & Manifolds
     {
@@ -101,369 +115,458 @@ window.MARIAN_DATA = {
       tag: "Multi-Point SS Header",
       featured: true
     },
-    {
-      name: "QRC for 425 kg Jumbo Cylinder",
-      category: "Vaporizers & Manifolds",
-      image: "products/QRC for 425kg cyld.jpeg",
-      tag: "Bulk LOT Coupling",
-      featured: true
-    },
-    // Flow Meters & Automation
-    {
-      name: "Gas Flow Meter (FMG G100 DN80)",
-      category: "Flow Meters & Automation",
-      image: "products/WhatsApp Image 2026-12-13 at 19.10.22 (1).jpeg",
-      tag: "High-Capacity Metering",
-      featured: true
-    },
-    {
-      name: "Gas Flow Meter (FMG G16 DN50)",
-      category: "Flow Meters & Automation",
-      image: "products/WhatsApp Image 2026-12-13 at 19.10.22.jpeg",
-      tag: "Precision Rotary Meter"
-    },
-    {
-      name: "Turbine & Diaphragm Flow Meter",
-      category: "Flow Meters & Automation",
-      image: "products/FLow meter (2).jpeg",
-      tag: "Commercial & Plant"
-    },
-    {
-      name: "Temperature Sensor Controller",
-      category: "Flow Meters & Automation",
-      image: "products/Temprature sensor Controller.JPG",
-      tag: "BMS & Thermal Control",
-      featured: true
-    },
-    {
-      name: "Gas Leak Detection Panel",
-      category: "Flow Meters & Automation",
-      image: "products/leak detection panel.jpeg",
-      tag: "Multi-Zone Safety",
-      featured: true
-    },
-    {
-      name: "Gas Leak Detector",
-      category: "Flow Meters & Automation",
-      image: "products/leak detector.jpeg",
-      tag: "Continuous Monitoring"
-    },
-    {
-      name: "Ignitor & Flame Sensor",
-      category: "Flow Meters & Automation",
-      image: "products/Ignitor and flame sensor.JPG",
-      tag: "Burner Automation"
-    },
-    {
-      name: "Ignition Transformer",
-      category: "Flow Meters & Automation",
-      image: "products/Ignition Transformer.JPG",
-      tag: "High-Voltage Spark"
-    },
-    {
-      name: "Industrial Pressure Gauge",
-      category: "Flow Meters & Automation",
-      image: "products/pressure Gauge.JPG",
-      tag: "Glycerin Filled / Dry"
-    },
-    // Regulators & Pressure Control
+    // Regulators
     {
       name: "High Pressure Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/High Pressure Regulator.jpeg",
       tag: "Heavy-Duty Regulation",
       featured: true
     },
     {
       name: "High Pressure Regulator (Compact)",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/High Pressure Regulator.JPG",
       tag: "Manifold Primary Stage"
     },
     {
       name: "High Flow LP Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/High flow lp regulator.JPG",
       tag: "High Capacity"
     },
     {
       name: "Low Pressure Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/Low Pressure Regulator.jpeg",
       tag: "Second Stage Control",
       featured: true
     },
     {
       name: "Low Pressure Line Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/Low pressure Line regulator.JPG",
       tag: "Appliance & Burner Line"
     },
     {
       name: "Line Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/Line regulator.JPG",
       tag: "Pipeline Distribution"
     },
     {
       name: "Second Stage Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/Second stage regulator.JPG",
       tag: "Precision Pressure Drop"
     },
     {
       name: "Adjustable Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/Adjustable Regulator.JPG",
       tag: "Variable Output"
     },
     {
       name: "UPSO Regulator (Under Pressure Shut-Off)",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/UPSO Regulator.JPG",
       tag: "Auto Safety Cut-Off",
       featured: true
     },
     {
       name: "Gas Filter Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/gas filter regulator.jpeg",
       tag: "Integrated Filtration"
     },
     {
       name: "Special Purpose Regulator",
-      category: "Regulators & Pressure Control",
+      category: "Regulators",
       image: "products/Regulator (2).jpeg",
       tag: "Custom Pressure Spec"
     },
-    // Valves & Actuators
+    {
+      name: "Industrial Gas Regulator second Stage",
+      category: "Regulators",
+      image: "products/Industrial Gas Regulator second Stage.jpeg"
+    },
+    // Valves
     {
       name: "Actuator Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/actuator walve.jpg",
       tag: "Automated Shut-Off",
       featured: true
     },
     {
       name: "Solenoid Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/solonoid walve.jpeg",
       tag: "Gas Train Interlock",
       featured: true
     },
     {
       name: "Class 800 CS Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/Class 800 CS valve.jpg",
       tag: "High-Pressure Carbon Steel"
     },
     {
       name: "SS Ball Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/SS Ball walve.jpg",
       tag: "Stainless Steel 304/316"
     },
     {
       name: "Gas Ball Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/gas ball walve.jpeg",
       tag: "Yellow Handle Isolation"
     },
     {
       name: "Butterfly Ball Valve with Nozzle",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/ball walve.JPG",
       tag: "Quarter-Turn Isolation"
     },
     {
       name: "Ball Valve (Male x Female)",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/ball walve Male x Female.JPG",
       tag: "Compact Inline Valve"
     },
     {
       name: "Ratio Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/Ratio Walve.jpg",
       tag: "Combustion Tuning",
       featured: true
     },
     {
       name: "Oxygen Cylinder Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/Oxygen Cylinder walve.JPG",
       tag: "High-Pressure O₂"
     },
     {
       name: "Nitrogen Cylinder Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/Nitrogen Cylender walve.JPG",
       tag: "High-Pressure N₂"
     },
     {
       name: "Wafer Type NRV (Non-Return Valve)",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/Wafer type NRV.jpg",
       tag: "Flanged Pipeline Check"
     },
     {
       name: "LOT NRV",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/lot nrv.jpeg",
       tag: "Backflow Prevention"
     },
     {
       name: "VOT NRV",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/VOTNRV.JPG",
       tag: "Backflow Prevention"
     },
     {
       name: "Needle Control Valve",
-      category: "Valves & Actuators",
+      category: "Valves",
       image: "products/ncv (1).JPG",
       tag: "Precision Flow Control"
     },
-    // Safety & Arrestors
     {
-      name: "Flame Arrestor",
-      category: "Safety & Arrestors",
-      image: "products/Flame arrestor.JPG",
-      tag: "Pipeline Explosion Safety",
+      name: "Globe valve",
+      category: "Valves",
+      image: "products/Globe valve.jpeg"
+    },
+    {
+      name: "SS Ball Valves",
+      category: "Valves",
+      image: "products/SS Ball Valves.jpeg"
+    },
+    {
+      name: "Flanged End Ball Valve",
+      category: "Valves",
+      image: "products/Flanged End Ball Valve.jpeg"
+    },
+    {
+      name: "Flow Control / Needle Control Valves",
+      category: "Valves",
+      image: "products/Flow Control-Needle Control Valves.jpeg"
+    },
+    {
+      name: "LOT Ball Valve",
+      category: "Valves",
+      image: "products/LOT Ball Valve.jpeg"
+    },
+    {
+      name: "LOT NRV for Jumbo/Sumo/Hippo Cylinders",
+      category: "Valves",
+      image: "products/LOT NRV for Jumbo-Sumo-Hippo Cylinders.jpeg"
+    },
+    // Flow Meters & Gauges
+    {
+      name: "Gas Flow Meter (FMG G100 DN80)",
+      category: "Flow Meters & Gauges",
+      image: "products/WhatsApp Image 2026-12-13 at 19.10.22 (1).jpeg",
+      tag: "High-Capacity Metering",
       featured: true
     },
     {
-      name: "Flash Back Arrestor",
-      category: "Safety & Arrestors",
-      image: "products/Flash back arrester.JPG",
-      tag: "Oxy-Fuel & Gas Safety",
+      name: "Gas Flow Meter (FMG G16 DN50)",
+      category: "Flow Meters & Gauges",
+      image: "products/WhatsApp Image 2026-12-13 at 19.10.22.jpeg",
+      tag: "Precision Rotary Meter"
+    },
+    {
+      name: "Turbine & Diaphragm Flow Meter",
+      category: "Flow Meters & Gauges",
+      image: "products/FLow meter (2).jpeg",
+      tag: "Commercial & Plant"
+    },
+    {
+      name: "Industrial Pressure Gauge",
+      category: "Flow Meters & Gauges",
+      image: "products/pressure Gauge.JPG",
+      tag: "Glycerin Filled / Dry"
+    },
+    // Hoses & Pigtails
+    {
+      name: "LOT Pigtail for Jumbo/Sumo/Hippo Cylinders",
+      category: "Hoses & Pigtails",
+      image: "products/LOT Pigtail for Jumbo-Sumo-Hippo Cylinders.jpeg"
+    },
+    {
+      name: "VOT Manifold Cylinder Flexible Pigtails",
+      category: "Hoses & Pigtails",
+      image: "products/VOT Manifold Cylinder Flexible Pigtails.jpeg"
+    },
+    {
+      name: "Burner Flexible Pigtail",
+      category: "Hoses & Pigtails",
+      image: "products/Burner Flexible Pigtail.jpeg"
+    },
+    // Adapters & Couplings
+    {
+      name: "QRC for 425 kg Jumbo Cylinder",
+      category: "Adapters & Couplings",
+      image: "products/QRC for 425kg cyld.jpeg",
+      tag: "Bulk LOT Coupling",
       featured: true
     },
-    {
-      name: "Safety Relief Valve (SRV)",
-      category: "Safety & Arrestors",
-      image: "products/srv.JPG",
-      tag: "Over-Pressure Protection",
-      featured: true
-    },
-    // Burners & Heating
-    {
-      name: "Monoblock Gas Burner",
-      category: "Burners & Heating",
-      image: "products/mono Blog burner.jpg",
-      tag: "Automated Industrial Burner",
-      featured: true
-    },
-    {
-      name: "High Velocity Burner",
-      category: "Burners & Heating",
-      image: "products/High velocity burner.JPG",
-      tag: "Furnaces & Kilns",
-      featured: true
-    },
-    {
-      name: "Commercial Gas Burner",
-      category: "Burners & Heating",
-      image: "products/G10 Burner.JPG",
-      tag: "High Thermal Output"
-    },
-    {
-      name: "RV Burner",
-      category: "Burners & Heating",
-      image: "products/RV burner.JPG",
-      tag: "Process Heating"
-    },
-    {
-      name: "Rota Beam Burner",
-      category: "Burners & Heating",
-      image: "products/Rota beam Burner.jpeg",
-      tag: "Heavy Industrial Duty"
-    },
-    {
-      name: "High Pressure Burner (S / ST Series)",
-      category: "Burners & Heating",
-      image: "products/High pressure burner.JPG",
-      tag: "S / ST Series Burners"
-    },
-    {
-      name: "Commercial LPG Burners",
-      category: "Burners & Heating",
-      image: "products/Commercial LPG burners.jpeg",
-      tag: "Hotel & Canteen Kitchens"
-    },
-    {
-      name: "Heating Torch Burner",
-      category: "Burners & Heating",
-      image: "products/Torch Burner.JPG",
-      tag: "Pre-Heating & Brazing"
-    },
-    {
-      name: "T35 LPG Commercial Burner",
-      category: "Burners & Heating",
-      image: "products/Torch Burner (2).JPG",
-      tag: "Commercial Kitchen & Process"
-    },
-    {
-      name: "Laboratory Bunsen Burner",
-      category: "Burners & Heating",
-      image: "products/lab burner.JPG",
-      tag: "School & Pharma Labs"
-    },
-    // Adapters, Fittings & Pigtails
     {
       name: "LOT Adapter",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Adapters & Couplings",
       image: "products/lot adapter.jpeg",
       tag: "47.5 kg Cylinder Coupling",
       featured: true
     },
     {
       name: "LOT Adapter (Brass)",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Adapters & Couplings",
       image: "products/LOT adapter (2).jpeg",
       tag: "Brass Precision Coupling"
     },
     {
       name: "SC Adapter (Self-Closing)",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Adapters & Couplings",
       image: "products/SC Adaptor.JPG",
       tag: "VOT Cylinder Connection"
     },
     {
       name: "Vertical SC Adapter",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Adapters & Couplings",
       image: "products/Vertical Sc adaptor.JPG",
       tag: "Space-Saving Header"
     },
     {
+      name: "SC Adaptor",
+      category: "Adapters & Couplings",
+      image: "products/SC Adaptor.jpeg"
+    },
+    {
+      name: "Oxygen Bullnose with Nut",
+      category: "Adapters & Couplings",
+      image: "products/Oxygen Bullnose with Nut.jpeg"
+    },
+    // Pipe Fittings & Unions
+    {
       name: "Pipeline Union",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Pipe Fittings & Unions",
       image: "products/Pipeline Union.JPG",
       tag: "MS / SS Line Coupling"
     },
     {
       name: "Brass Gas Fittings",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Pipe Fittings & Unions",
       image: "products/Brass fittings.JPG",
       tag: "Precision Machined Brass"
     },
     {
       name: "Nozzles",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Pipe Fittings & Unions",
       image: "products/Fittings.JPG",
       tag: "Industrial Hose Nozzles"
     },
     {
+      name: "Pipe Line Pin Unions",
+      category: "Pipe Fittings & Unions",
+      image: "products/Pipe Line Pin Unions.jpeg"
+    },
+    {
+      name: "Hydraulic/High Pressure Fittings",
+      category: "Pipe Fittings & Unions",
+      image: "products/Hydraulic-High Pressure Fittings.jpeg"
+    },
+    // Filters, Strainers & Safety
+    {
+      name: "Flame Arrestor",
+      category: "Filters, Strainers & Safety",
+      image: "products/Flame arrestor.JPG",
+      tag: "Pipeline Explosion Safety",
+      featured: true
+    },
+    {
+      name: "Flash Back Arrestor",
+      category: "Filters, Strainers & Safety",
+      image: "products/Flash back arrester.JPG",
+      tag: "Oxy-Fuel & Gas Safety",
+      featured: true
+    },
+    {
+      name: "Safety Relief Valve (SRV)",
+      category: "Filters, Strainers & Safety",
+      image: "products/srv.JPG",
+      tag: "Over-Pressure Protection",
+      featured: true
+    },
+    {
+      name: "LPG Filter",
+      category: "Filters, Strainers & Safety",
+      image: "products/LPG Filter.jpeg"
+    },
+    {
+      name: "Flanged End Y Type Strainer",
+      category: "Filters, Strainers & Safety",
+      image: "products/Flanged End Y Type Strainer.jpeg"
+    },
+    // Burners
+    {
+      name: "Monoblock Gas Burner",
+      category: "Burners",
+      image: "products/mono Blog burner.jpg",
+      tag: "Automated Industrial Burner",
+      featured: true
+    },
+    {
+      name: "High Velocity Burner",
+      category: "Burners",
+      image: "products/High velocity burner.JPG",
+      tag: "Furnaces & Kilns",
+      featured: true
+    },
+    {
+      name: "Commercial Gas Burner",
+      category: "Burners",
+      image: "products/G10 Burner.JPG",
+      tag: "High Thermal Output"
+    },
+    {
+      name: "RV Burner",
+      category: "Burners",
+      image: "products/RV burner.JPG",
+      tag: "Process Heating"
+    },
+    {
+      name: "Rota Beam Burner",
+      category: "Burners",
+      image: "products/Rota beam Burner.jpeg",
+      tag: "Heavy Industrial Duty"
+    },
+    {
+      name: "High Pressure Burner (S / ST Series)",
+      category: "Burners",
+      image: "products/High pressure burner.JPG",
+      tag: "S / ST Series Burners"
+    },
+    {
+      name: "Commercial LPG Burners",
+      category: "Burners",
+      image: "products/Commercial LPG burners.jpeg",
+      tag: "Hotel & Canteen Kitchens"
+    },
+    {
+      name: "Heating Torch Burner",
+      category: "Burners",
+      image: "products/Torch Burner.JPG",
+      tag: "Pre-Heating & Brazing"
+    },
+    {
+      name: "T35 LPG Commercial Burner",
+      category: "Burners",
+      image: "products/Torch Burner (2).JPG",
+      tag: "Commercial Kitchen & Process"
+    },
+    // Laboratory Gas Equipment
+    {
+      name: "Laboratory Bunsen Burner",
+      category: "Laboratory Gas Equipment",
+      image: "products/lab burner.JPG",
+      tag: "School & Pharma Labs"
+    },
+    {
       name: "LPG Laboratory Fittings",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Laboratory Gas Equipment",
       image: "products/Lab Fittings.JPG",
       tag: "Bench Turrets & Cocks"
     },
     {
       name: "Laboratory Gas Tap",
-      category: "Adapters, Fittings & Pigtails",
+      category: "Laboratory Gas Equipment",
       image: "products/lab tap.JPG",
       tag: "1-Way / 2-Way Lab Bench"
+    },
+    {
+      name: "Laboratory Tap NCV Type",
+      category: "Laboratory Gas Equipment",
+      image: "products/Laboratory Tap NCV Type.jpeg"
+    },
+    // Automation & Controls
+    {
+      name: "Temperature Sensor Controller",
+      category: "Automation & Controls",
+      image: "products/Temprature sensor Controller.JPG",
+      tag: "BMS & Thermal Control",
+      featured: true
+    },
+    {
+      name: "Gas Leak Detection Panel",
+      category: "Automation & Controls",
+      image: "products/leak detection panel.jpeg",
+      tag: "Multi-Zone Safety",
+      featured: true
+    },
+    {
+      name: "Gas Leak Detector",
+      category: "Automation & Controls",
+      image: "products/leak detector.jpeg",
+      tag: "Continuous Monitoring"
+    },
+    {
+      name: "Ignitor & Flame Sensor",
+      category: "Automation & Controls",
+      image: "products/Ignitor and flame sensor.JPG",
+      tag: "Burner Automation"
+    },
+    {
+      name: "Ignition Transformer",
+      category: "Automation & Controls",
+      image: "products/Ignition Transformer.JPG",
+      tag: "High-Voltage Spark"
     }
   ],
 
@@ -539,8 +642,8 @@ window.MARIAN_DATA = {
       icon: "bi-layers"
     },
     {
-      title: "Hot Water Generator",
-      desc: "LPG burners and supporting LPG systems and control stations for space heaters, hot air generators, and cotton drying units.",
+      title: "Hot Water & Hot Air Generation Systems",
+      desc: "LPG Burner Systems for Hot Water/Hot Air Generators, Degreasing Units, Cotton Ginning Plants, and Industrial Space Heating.",
       icon: "bi-thermometer-half"
     },
     {

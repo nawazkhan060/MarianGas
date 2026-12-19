@@ -75,7 +75,7 @@
         <a href="#complete-supply-directory" class="text-danger fw-semibold text-decoration-none">Jump to Full 34-Item Supply List <i class="bi bi-arrow-down"></i></a>
       </div>
 
-      <div class="row g-4" id="productsGrid"></div>
+      <div id="productsGrid" class="d-flex flex-column gap-5"></div>
 
       <div id="noProductsFound" class="text-center py-5 d-none">
         <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
@@ -116,7 +116,7 @@
         .map((p) => `
           <div class="slider-card-item">
             <div class="industrial-card h-100 d-flex flex-column">
-              <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "Industrial Grade").replace(/'/g, "\\'")}'})">
+              <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">
                 <img src="${safe(p.image)}" alt="${p.name}" loading="lazy" decoding="async">
                 <span class="position-absolute top-0 start-0 m-2 badge bg-danger">${p.category}</span>
                 <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> Inspect</span></div>
@@ -126,7 +126,7 @@
                 <div class="small text-muted mb-3">${p.tag || ""}</div>
                 <div class="mt-auto pt-2 border-top">
                   <button type="button" class="btn-outline-brand w-100 py-1.5 small"
-                    onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "Industrial Grade").replace(/'/g, "\\'")}'})">
+                    onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">
                     View Details <i class="bi bi-arrow-right ms-1"></i>
                   </button>
                 </div>
@@ -139,7 +139,7 @@
       window.initHorizontalSlider("featuredProdSlider", "pageProdPrev", "pageProdNext", 2000);
 
       // 2. Category Filters + Search
-      const categories = ["All", ...new Set(DATA.products.map((p) => p.category))];
+      const categories = ["All", ...DATA.productCategories.filter((c) => DATA.products.some((p) => p.category === c))];
       let activeCategory = "All";
       let searchTerm = new URLSearchParams(window.location.search).get("search") || "";
       const searchInput = document.getElementById("productSearchInput");
@@ -178,28 +178,43 @@
         }
         empty.classList.add("d-none");
 
-        grid.innerHTML = filtered
-          .map((p) => `
+        const cardHtml = (p) => `
             <div class="col-sm-6 col-md-4 col-lg-3">
               <div class="industrial-card h-100 d-flex flex-column">
-                <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "Industrial Grade").replace(/'/g, "\\'")}'})">
+                <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">
                   <img src="${safe(p.image)}" alt="${p.name}" loading="lazy" decoding="async">
-                  <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75" style="font-size: 0.7rem;">${p.category}</span>
                   <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> Inspect</span></div>
                 </div>
                 <div class="p-3 d-flex flex-column flex-grow-1">
-                  <h6 class="fw-bold text-dark mb-1" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "Industrial Grade").replace(/'/g, "\\'")}'})">${p.name}</h6>
-                  <div class="small text-muted mb-3">${p.tag || "Industrial Grade"}</div>
+                  <h6 class="fw-bold text-dark mb-1" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">${p.name}</h6>
+                  <div class="small text-muted mb-3">${p.tag || ""}</div>
                   <div class="mt-auto pt-2 border-top">
                     <button type="button" class="btn-outline-brand w-100 py-1.5 small"
-                      onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "Industrial Grade").replace(/'/g, "\\'")}'})">
+                      onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">
                       View Details <i class="bi bi-arrow-right ms-1"></i>
                     </button>
                   </div>
                 </div>
               </div>
             </div>
-          `)
+          `;
+
+        // One section per category (Valves, Regulators, Meters, Hoses ...)
+        grid.innerHTML = DATA.productCategories
+          .map((cat) => {
+            const items = filtered.filter((p) => p.category === cat);
+            if (!items.length) return "";
+            const anchor = "cat-" + cat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+            return `
+              <div id="${anchor}" class="product-category-section">
+                <div class="d-flex align-items-center gap-3 mb-3 pb-2 border-bottom">
+                  <h3 class="section-title h4 mb-0">${cat}</h3>
+                  <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill">${items.length} ${items.length === 1 ? "item" : "items"}</span>
+                </div>
+                <div class="row g-4">${items.map(cardHtml).join("")}</div>
+              </div>
+            `;
+          })
           .join("");
       }
 

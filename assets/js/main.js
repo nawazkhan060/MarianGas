@@ -189,11 +189,10 @@
             <div class="col-12 col-md-6 col-lg-3">
               <h6 class="footer-heading">Core Systems</h6>
               <ul class="list-unstyled d-flex flex-column gap-3 footer-text-bright mb-0 align-items-center align-items-md-start" style="font-size: 0.95rem;">
-                <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>LPG LOT / VOT Manifolds</li>
-                <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>Water-Bath, Dry &amp; Air Vaporizers</li>
-                <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>Gas Trains &amp; BMS Panels</li>
-                <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>Oil-to-LPG Burner Conversions</li>
-                <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>LPG, O₂, N₂ &amp; Air Pipelines</li>
+                <li class="d-flex align-items-start justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger mt-1"></i><span>Manifold Types: LPG (LOT/VOT) &amp; Industrial Gas</span></li>
+                <li class="d-flex align-items-start justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger mt-1"></i><span>Vaporizer Types: Water Bath / Dry / Ambient Air Draft</span></li>
+                <li class="d-flex align-items-start justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger mt-1"></i><span>Gas Trains, Gas Burners, BMS Control Panels</span></li>
+                <li class="d-flex align-items-start justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger mt-1"></i><span>Pipelines for: LPG, O₂, N₂ &amp; Air</span></li>
               </ul>
             </div>
 
