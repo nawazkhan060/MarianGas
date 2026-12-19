@@ -193,7 +193,7 @@
                 <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>Water-Bath, Dry &amp; Air Vaporizers</li>
                 <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>Gas Trains &amp; BMS Panels</li>
                 <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>Oil-to-LPG Burner Conversions</li>
-                <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>O₂, N₂, CO₂ &amp; Air Pipelines</li>
+                <li class="d-flex align-items-center justify-content-center justify-content-md-start gap-2"><i class="bi bi-check2-circle text-danger"></i>LPG, O₂, N₂ &amp; Air Pipelines</li>
               </ul>
             </div>
 

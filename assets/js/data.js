@@ -17,15 +17,15 @@ window.MARIAN_DATA = {
     whatsappNumber: "919370707073",
     email: "marianfrancis15@gmail.com",
     instagramUrl: "https://www.instagram.com/mariangaspartandsolutions?avpt=cHNod3FrdjR6OTJ3&utm_source=qr",
-    gases: ["LPG", "O₂", "N₂", "H₂", "CO₂"]
+    gases: ["LPG", "O₂", "N₂", "Air"]
   },
 
   heroSlides: [
     {
-      image: "installations/WhatsApp Image 2026-12-12 at 9.44.12 AM.jpeg",
-      badge: "Turnkey Vaporizer & Skid Systems",
-      title: "Twin Compact Water-Bath LPG Vaporizers & Automated Control Panels",
-      subtitle: "Precision-engineered continuous gas vaporization systems with flameproof control skids and dual-stage regulation for uninterrupted plant operation.",
+      image: "installations/DSC03544.JPG",
+      badge: "Turnkey Hot Mix Plant Systems",
+      title: "Hot Mix Plant Bulk LPG Bank & Rotary Drum Burner",
+      subtitle: "Complete LPG cylinder bank, vaporizer, gas train and burner engineered for heating asphalt in the rotary drum.",
       ctaText: "Explore Products",
       ctaHref: "products.html"
     },
@@ -33,15 +33,15 @@ window.MARIAN_DATA = {
       image: "installations/vhm gas train.jpg",
       badge: "2,800+ Successful Installations",
       title: "Custom Industrial Gas Trains & Pressure Regulating Skids",
-      subtitle: "End-to-end design, fabrication, and commissioning of LPG, O₂, N₂, H₂, CO₂, and Compressed Air pipeline systems.",
+      subtitle: "End-to-end design, fabrication, and commissioning of LPG, O₂, N₂ and Compressed Air pipeline systems.",
       ctaText: "View Installations",
       ctaHref: "installations.html"
     },
     {
-      image: "installations/WhatsApp Image 2026-12-12 at 9.45.24 AM.jpeg",
-      badge: "25+ Years Industrial Expertise",
-      title: "Air-Draft Vaporizer & Multi-Cylinder LOT Manifold Installations",
-      subtitle: "High-capacity vapor extraction and Liquid Off-Take manifold banks engineered for zero cylinder freezing and maximum fuel efficiency.",
+      image: "installations/WhatsApp Image 2026-08-01 at 5.16.44 PM.jpeg",
+      badge: "25+ Years Industrial Experience",
+      title: "425 kg Jumbo LOT Cylinder Bank & Twin Vaporizer Installation",
+      subtitle: "Full-scale bulk LPG installation with QRC couplings, twin vaporizers and covered cylinder shed.",
       ctaText: "Request Consultation",
       ctaHref: "contact.html"
     }
@@ -469,22 +469,22 @@ window.MARIAN_DATA = {
   installationSectors: [
     {
       title: "Hot Mix Plants",
-      desc: "High-capacity LPG bulk cylinder banks, vaporizers, and burner trains engineered for asphalt drum heating.",
+      desc: "High-capacity LPG bulk cylinder banks, Vaporizers, Gas Train, Burner engineered for heating asphalt and metal in rotary drum.",
       icon: "bi-cone-striped"
     },
     {
       title: "Conversion of Oil-Fired Unit to LPG Burners",
-      desc: "Seamless fuel conversion from furnace oil/diesel to clean, cost-effective LPG with air-gas ratio control.",
+      desc: "Fuel conversion from furnace oil/diesel to clean, cost-effective LPG.",
       icon: "bi-arrow-repeat"
     },
     {
       title: "Paint Baking Ovens",
-      desc: "Uniform temperature-controlled LPG burner skids for automotive and industrial powder coating ovens.",
+      desc: "Uniform temperature-controlled LPG burner skids for industrial powder coating ovens.",
       icon: "bi-thermometer-sun"
     },
     {
       title: "Heat Treatment Units",
-      desc: "Combustion systems and automated BMS panels for annealing, hardening, and tempering furnaces.",
+      desc: "Combustion systems with accessories for Annealing, Normalizing, Hardening, and Tempering furnaces.",
       icon: "bi-fire"
     },
     {
@@ -504,7 +504,7 @@ window.MARIAN_DATA = {
     },
     {
       title: "Temperature Boosting in Glass Industries",
-      desc: "Multi-burner installation for temperature boosting to enhance fluidity in final booster zone.",
+      desc: "Multi-burner LPG installation in final booster zone for temperature boosting to enhance molten glass fluidity.",
       icon: "bi-brightness-high"
     },
     {
@@ -549,7 +549,7 @@ window.MARIAN_DATA = {
     },
     {
       title: "Commercial Gas Burner Servicing & LPG System Maintenance for Hotels",
-      desc: "Preventive burner servicing, pressure calibration, leak inspection, and AMC maintenance for hotel LPG systems.",
+      desc: "Burner servicing, Pressure Testing for leak inspection, and AMC for hotel LPG systems.",
       icon: "bi-wrench-adjustable-circle"
     }
   ],
@@ -610,13 +610,6 @@ window.MARIAN_DATA = {
       location: "Industrial Heat Treatment Plant",
       image: "installations/DSC03314.JPG",
       description: "Outdoor fenced LOT manifold with flameproof water-bath vaporizer and dual-stage pressure reduction."
-    },
-    {
-      title: "Heavy-Duty Twin-Fan Air-Draft Vaporizer",
-      sector: "Vaporizers & Gas Banks",
-      location: "Large Process Plant",
-      image: "installations/WhatsApp Image 2026-09-26 at 6.20.47 PM.jpeg",
-      description: "Industrial-scale forced air-draft ambient vaporizer with liquid trap, solenoid interlock, and control panel."
     },
     {
       title: "425 kg Jumbo LOT Cylinder Bank & Twin Vaporizers",
