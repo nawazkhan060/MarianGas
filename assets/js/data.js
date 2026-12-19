@@ -6,7 +6,7 @@
 window.MARIAN_DATA = {
   company: {
     name: "Marian Gas Parts & Solutions",
-    founder: "Mr. Marian P. Francis",
+    founder: "Mr. Marian. P. Francis",
     tagline: "Where Industrial Expertise Meets Dependable Solutions.",
     experienceYears: "25+",
     installationsCount: "2,800+",
@@ -783,7 +783,7 @@ window.MARIAN_DATA = {
       sector: "Labs, O₂, N₂ & Air Pipelines",
       location: "Industrial Gas Plant",
       image: "installations/WhatsApp Image 2026-12-12 at 3.12.12 PM.jpeg",
-      description: "On-site supervision by Founder Mr. Marian P. Francis during cryogenic ambient vaporizer and manifold commissioning."
+      description: "On-site supervision by Founder Mr. Marian. P. Francis during cryogenic ambient vaporizer and manifold commissioning."
     },
     {
       title: "DRI-X Compact Dry Vaporizer Installation",
