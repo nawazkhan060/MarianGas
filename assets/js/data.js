@@ -39,6 +39,12 @@ window.MARIAN_DATA = {
       badge: "Industrial Burner Systems",
       title: "High-Velocity Multi-Burner LPG Heating Line",
       subtitle: "Synchronized multi-burner LPG heating with air-gas ratio control."
+    },
+    {
+      image: "installations/First Stage High Pressure Gas Train.jpeg",
+      badge: "Gas Train & Regulation Systems",
+      title: "First Stage High Pressure Gas Train & Metering Station",
+      subtitle: "Complete high-pressure gas train assembly with filter, regulators, safety shut-off, and flow meter."
     }
   ],
 
@@ -103,6 +109,13 @@ window.MARIAN_DATA = {
       featured: true
     },
     {
+      name: "Vapo Right WBCV Compact Water-Bath Vaporizer",
+      category: "Vaporizers & Manifolds",
+      image: "products/vaporizer.jpeg",
+      tag: "Compact Water-Bath Type",
+      featured: true
+    },
+    {
       name: "SS Industrial Gas Manifold Header",
       category: "Vaporizers & Manifolds",
       image: "products/IMG20250602162209.jpg",
@@ -110,7 +123,14 @@ window.MARIAN_DATA = {
       featured: true
     },
     {
-      name: "Low Pressure Gas Train",
+      name: "First Stage High Pressure Gas Train",
+      category: "Vaporizers & Manifolds",
+      image: "installations/First Stage High Pressure Gas Train.jpeg",
+      tag: "Primary Regulation & Metering Skid",
+      featured: true
+    },
+    {
+      name: "Second Stage Low Pressure Gas Train",
       category: "Vaporizers & Manifolds",
       image: "products/Low Pressure Gas Train.jpeg",
       tag: "Strainer, Dual Regulators & Safety Shut-Off",
@@ -801,11 +821,18 @@ window.MARIAN_DATA = {
       description: "Dual Vapo Right compact water-bath vaporizers with flameproof control panels, pressure gauges, and redundant regulation."
     },
     {
-      title: "Industrial Gas Train & Metering Station",
+      title: "First Stage High Pressure Gas Train & Metering Station",
       sector: "Fuel Conversion & Burners",
       location: "Process Industry",
-      image: "installations/vhm gas train.jpg",
+      image: "installations/First Stage High Pressure Gas Train.jpeg",
       description: "Complete gas train assembly featuring gas filter, first & second stage regulators, safety shut-off, and rotary flow meter."
+    },
+    {
+      title: "Second Stage Low Pressure Gas Train",
+      sector: "Fuel Conversion & Burners",
+      location: "Industrial & Commercial Burner Line",
+      image: "installations/Second Stage Low pressure Gas train.jpeg",
+      description: "Second-stage low-pressure gas train skid with basket strainer, dual regulators, pressure gauges, and safety shut-off assembly."
     },
     {
       title: "Air-Draft LPG Vaporizer & LOT Bank",
