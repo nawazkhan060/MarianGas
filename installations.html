@@ -192,8 +192,8 @@
             <div class="sector-icon-badge"><i class="bi ${s.icon}"></i></div>
             <div>
               <div class="text-danger fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.08em;">SECTOR ${String(idx + 1).padStart(2, "0")}</div>
-              <h6 class="fw-bold text-dark mb-1">${s.title}</h6>
-              <p class="small text-secondary mb-0" style="line-height: 1.55;">${s.desc}</p>
+              <h6 class="fw-bold text-dark ${s.desc ? "mb-1" : "mb-0"}">${s.title}</h6>
+              ${s.desc ? `<p class="small text-secondary mb-0" style="line-height: 1.55;">${s.desc}</p>` : ""}
             </div>
           </div>
         </div>

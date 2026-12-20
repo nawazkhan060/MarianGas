@@ -395,6 +395,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 2;
+  pointer-events: none;
   background: linear-gradient(
     0deg,
     rgba(15, 18, 24, 0.48) 0%,
@@ -404,6 +405,22 @@ body {
   display: flex;
   align-items: flex-end;
   padding-bottom: 2.75rem;
+}
+
+.hero-overlay a,
+.hero-overlay button {
+  pointer-events: auto;
+}
+
+#heroInstallationsCarousel .carousel-control-prev,
+#heroInstallationsCarousel .carousel-control-next {
+  z-index: 5;
+  width: 12%;
+  opacity: 0.92;
+}
+
+#heroInstallationsCarousel .carousel-indicators {
+  z-index: 6;
 }
 
 @media (max-width: 767.98px) {

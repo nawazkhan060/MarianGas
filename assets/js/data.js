@@ -632,17 +632,17 @@ window.MARIAN_DATA = {
     },
     {
       title: "Electroplating Units",
-      desc: "Custom LPG heating burners, tank heating manifolds, and regulated gas supply systems for electroplating plants.",
+      desc: "",
       icon: "bi-layers"
     },
     {
       title: "Hot Water & Hot Air Generation Systems",
-      desc: "LPG Burner Systems for Hot Water/Hot Air Generators, Degreasing Units, Cotton Ginning Plants, and Industrial Space Heating.",
+      desc: "LPG System for Degreasing Unit, Cotton Ginning Plants, etc.",
       icon: "bi-thermometer-half"
     },
     {
-      title: "Domestic Pipeline for Gas in Copper Plumbing",
-      desc: "Precision residential and commercial domestic gas reticulation pipelines installed in high-grade copper plumbing.",
+      title: "Domestic Pipeline for Gas in Copper Pipe and Fittings",
+      desc: "Precision residential and commercial domestic gas reticulation pipelines installed in high-grade copper pipe and fittings.",
       icon: "bi-house-check"
     },
     {

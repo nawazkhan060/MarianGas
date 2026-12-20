@@ -507,15 +507,27 @@
       }
     };
 
-    if (prevBtn) prevBtn.addEventListener("click", slidePrev);
-    if (nextBtn) nextBtn.addEventListener("click", slideNext);
-
     let timer = setInterval(slideNext, autoIntervalMs);
-    track.addEventListener("mouseenter", () => clearInterval(timer));
-    track.addEventListener("mouseleave", () => {
+    const resetAutoTimer = () => {
       clearInterval(timer);
       timer = setInterval(slideNext, autoIntervalMs);
-    });
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        slidePrev();
+        resetAutoTimer();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        slideNext();
+        resetAutoTimer();
+      });
+    }
+
+    track.addEventListener("mouseenter", () => clearInterval(timer));
+    track.addEventListener("mouseleave", resetAutoTimer);
   };
 
   // 6. GPU-Composited Marquee Helper + Offscreen Video Pause
@@ -534,19 +546,33 @@
       return card ? card.offsetWidth + 20 : 340;
     };
 
+    let resumeTimer = null;
+    const pauseBriefly = () => {
+      track.style.animationPlayState = "paused";
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { track.style.animationPlayState = "running"; }, 1800);
+    };
+
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
-        track.style.animationPlayState = "paused";
+        pauseBriefly();
+        const halfWidth = track.scrollWidth / 2;
+        if (viewport.scrollLeft <= 8 && halfWidth > 0) {
+          viewport.scrollLeft = halfWidth;
+        }
         viewport.scrollBy({ left: -stepCard(), behavior: "smooth" });
-        setTimeout(() => { track.style.animationPlayState = "running"; }, 1800);
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener("click", () => {
-        track.style.animationPlayState = "paused";
-        viewport.scrollBy({ left: stepCard(), behavior: "smooth" });
-        setTimeout(() => { track.style.animationPlayState = "running"; }, 1800);
+        pauseBriefly();
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth - 8);
+        if (viewport.scrollLeft >= maxScroll) {
+          viewport.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          viewport.scrollBy({ left: stepCard(), behavior: "smooth" });
+        }
       });
     }
   };
