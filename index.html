@@ -269,51 +269,18 @@
     </div>
   </section>
 
-  <!-- 6. Field Videos Showcase (1 Big Horizontal + 1 Centered Vertical Loop) -->
+  <!-- 6. Categorized Field Commissioning Videos Showcase -->
   <section id="videos" class="py-5" style="background-color: #f8fafc;">
     <div class="container py-lg-3">
       <div class="text-center mb-4 mb-lg-5">
         <span class="section-eyebrow mb-2">Live Engineering Action</span>
         <h2 class="section-title display-6 mb-2">Field Commissioning Videos</h2>
-        <p class="text-secondary mb-0 mx-auto" style="max-width: 600px;">
-          See our industrial gas trains, burners, and pipeline installations operating in real-world industrial sites.
+        <p class="text-secondary mb-0 mx-auto" style="max-width: 640px;">
+          Explore Copper Pipelines, LPG Installations, Oxygen Pipelines, and specialised BMS &amp; Burner demonstrations operating across real industrial sites.
         </p>
       </div>
 
-      <!-- Video 1: Inside Tablet Mockup Frame (Horizontal View) -->
-      <div class="mb-5">
-        <div class="tablet-mockup-frame">
-          <span class="tablet-camera-dot" aria-hidden="true"></span>
-          <div class="tablet-screen">
-            <video autoplay muted loop playsinline preload="metadata">
-              <source src="installations/horizontal-video.mp4" type="video/mp4">
-              <source src="installations/sos.mp4" type="video/mp4">
-              Your browser does not support HTML5 video.
-            </video>
-          </div>
-        </div>
-        <div class="text-center mt-3 small fw-semibold text-secondary">
-          <i class="bi bi-tablet-landscape text-danger me-1"></i> Industrial Burner &amp; Gas Train Operation
-        </div>
-      </div>
-
-      <!-- Video 2: Inside Centered Mobile Smartphone Frame (Vertical Loop) -->
-      <div class="text-center">
-        <div class="phone-mockup-frame">
-          <div class="phone-notch" aria-hidden="true"></div>
-          <div class="phone-screen">
-            <video autoplay muted loop playsinline preload="metadata">
-              <source src="installations/vertical-video.mp4" type="video/mp4">
-              <source src="installations/sos.mp4" type="video/mp4">
-              Your browser does not support HTML5 video.
-            </video>
-          </div>
-          <div class="phone-home-bar" aria-hidden="true"></div>
-        </div>
-        <div class="mt-3 small fw-semibold text-secondary">
-          <i class="bi bi-phone text-danger me-1"></i> Site Commissioning Reel (Continuous Loop)
-        </div>
-      </div>
+      <div id="homeFieldVideosRoot"></div>
     </div>
   </section>
 
@@ -629,10 +596,11 @@
       const sectorsOnce = DATA.installationSectors.map(sectorCardHtml).join("");
       document.getElementById("homeSectorsTrack").innerHTML = sectorsOnce + sectorsOnce;
 
-      // Activate Continuous 2-Second Products Slider, 3-Up Installations Slider & Continuous Sectors Marquee
+      // Activate Continuous 2-Second Products Slider, 3-Up Installations Slider, Sectors Marquee & Field Videos
       window.initHorizontalSlider("homeProductsTrack", "prodPrevBtn", "prodNextBtn", 2000);
       window.initHorizontalSlider("homeInstallationsTrack", "instPrevBtn", "instNextBtn", 3200);
       window.initContinuousMarquee("homeSectorsTrack", "sectPrevBtn", "sectNextBtn", 0.8);
+      window.renderFieldVideos("homeFieldVideosRoot");
 
       // 5. Home Contact Form Submission & Approval Handler
       document.getElementById("homeContactForm").addEventListener("submit", (e) => {

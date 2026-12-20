@@ -136,6 +136,18 @@ window.MARIAN_DATA = {
       tag: "Strainer, Dual Regulators & Safety Shut-Off",
       featured: true
     },
+    {
+      name: "Second Stage Low Pressure Gas Train (Auto Control with Burner)",
+      category: "Vaporizers & Manifolds",
+      image: "products/Second Stage Low Pressure Gas Train Auto Control with Burner.JPG",
+      tag: "Automated Burner Control Skid"
+    },
+    {
+      name: "Auto Change Over for VOT Manifold with Bypass",
+      category: "Vaporizers & Manifolds",
+      image: "products/Auto Change Over for VOT Manifold with ByPass.jpeg",
+      tag: "Automated Dual-Bank Switchover"
+    },
     // Regulators
     {
       name: "High Pressure Regulator",
@@ -216,6 +228,12 @@ window.MARIAN_DATA = {
       category: "Regulators",
       image: "products/Adjustable Regulators (Brass Body).jpeg",
       tag: "Heavy-Duty Brass"
+    },
+    {
+      name: "Industrial Gas Regulators for Oxygen & Nitrogen",
+      category: "Regulators",
+      image: "products/(In Product image Section) Indusstrial Gas Regulators for Oxygen & Nitrogen.jpg",
+      tag: "300 Bar O₂ & N₂ Dual-Gauge Regulators"
     },
     // Valves
     {
@@ -476,6 +494,12 @@ window.MARIAN_DATA = {
       tag: "Precision Machined Brass"
     },
     {
+      name: "Brass Fittings (Hex Nipples & Reducers)",
+      category: "Pipe Fittings & Unions",
+      image: "products/(In Product image Section) Brass Fittings.JPG",
+      tag: "BSP / NPT Hex Connectors"
+    },
+    {
       name: "Nozzles",
       category: "Pipe Fittings & Unions",
       image: "products/Fittings.JPG",
@@ -491,12 +515,6 @@ window.MARIAN_DATA = {
       category: "Pipe Fittings & Unions",
       image: "products/Meter Fittings.jpeg",
       tag: "Flow Meter Union & Gasket Set"
-    },
-    {
-      name: "MS Fittings (BW) & Clamps",
-      category: "Pipe Fittings & Unions",
-      image: "products/MS Fittings (BW) And Clamps.jpeg",
-      tag: "Butt-Weld Elbows, Tees & Pipe Clamps"
     },
     {
       name: "MS Seamless Fittings (BW)",
@@ -835,6 +853,20 @@ window.MARIAN_DATA = {
       description: "Second-stage low-pressure gas train skid with basket strainer, dual regulators, pressure gauges, and safety shut-off assembly."
     },
     {
+      title: "Second Stage Low Pressure Gas Train (Auto Control with Burner)",
+      sector: "Fuel Conversion & Burners",
+      location: "Industrial Furnace & Oven Line",
+      image: "installations/Second Stage Low Pressure Gas Train Auto Control with Burner.JPG",
+      description: "Overhead yellow-coded second-stage low-pressure gas train with motorized burner control valves, pressure switches, and regulator assembly."
+    },
+    {
+      title: "Auto Change-Over VOT Manifold with Bypass",
+      sector: "Vaporizers & Gas Banks",
+      location: "Commercial & Industrial Manifold Room",
+      image: "installations/Auto Change Over for VOT Manifold with ByPass.jpeg",
+      description: "Automated dual-bank VOT LPG cylinder manifold featuring solenoid changeover, dual regulators, manual bypass line, and pressure gauges."
+    },
+    {
       title: "Air-Draft LPG Vaporizer & LOT Bank",
       sector: "Vaporizers & Gas Banks",
       location: "Commercial & Industrial Facility",
@@ -959,6 +991,106 @@ window.MARIAN_DATA = {
       location: "Industrial Oven & Boiler Unit",
       image: "installations/IMG20250109184732.jpg",
       description: "Pre-commissioned yellow-coded gas train with diaphragm flow meter, control panel, and burner hose drop."
+    }
+  ],
+
+  videoGroups: [
+    {
+      id: "copper-pipelines",
+      heading: "Copper Pipelines",
+      icon: "bi-diagram-3-fill",
+      description: "Precision copper gas piping installations, brazed manifolds, pressure testing, and burner commissioning.",
+      videos: [
+        {
+          title: "Copper Pipeline Site Commissioning",
+          src: "installations/sos.mp4",
+          tag: "Copper Pipelines"
+        },
+        {
+          title: "Copper Gas Pipeline Installation",
+          src: "videos/copper pipleline installtion/VN20261220_234313.mp4",
+          tag: "Copper Pipelines"
+        }
+      ]
+    },
+    {
+      id: "lpg-installations",
+      heading: "LPG Installations",
+      icon: "bi-fire",
+      description: "Turnkey LPG cylinder manifolds, vaporizers, gas trains, and industrial pipeline setups.",
+      videos: [
+        {
+          title: "LPG Manifold & Vaporizer Commissioning — Site 1",
+          src: "videos/lpg installation/VN20261220_224054.mp4",
+          tag: "LPG Installations"
+        },
+        {
+          title: "LPG Pipeline & Gas Train Setup — Site 2",
+          src: "videos/lpg installation/VN20261220_225423.mp4",
+          tag: "LPG Installations"
+        },
+        {
+          title: "Bulk LPG Cylinder Bank Installation — Site 3",
+          src: "videos/lpg installation/VN20261220_230819.mp4",
+          tag: "LPG Installations"
+        },
+        {
+          title: "Industrial LPG Distribution Line — Site 4",
+          src: "videos/lpg installation/VN20261220_232544.mp4",
+          tag: "LPG Installations"
+        }
+      ]
+    },
+    {
+      id: "oxygen-pipelines",
+      heading: "Oxygen Pipelines",
+      icon: "bi-hospital",
+      description: "High-pressure Oxygen (O₂) cylinder manifolds, copper headers, and safety distribution lines.",
+      videos: [
+        {
+          title: "Oxygen Manifold & Header Line — Site 1",
+          src: "videos/oxygen/VN20261220_214101.mp4",
+          tag: "Oxygen Pipelines"
+        },
+        {
+          title: "Industrial Oxygen Supply System — Site 2",
+          src: "videos/oxygen/VN20261220_220604.mp4",
+          tag: "Oxygen Pipelines"
+        },
+        {
+          title: "High-Pressure Oxygen Distribution — Site 3",
+          src: "videos/oxygen/VN20261220_222603.mp4",
+          tag: "Oxygen Pipelines"
+        }
+      ]
+    },
+    {
+      id: "specialised-burners-bms",
+      heading: "Burner Control Panels, Acetylene & HMCT",
+      icon: "bi-sliders",
+      description: "Field demonstrations of BMS control panels, Dissolved Acetylene burners, and HMCT installations.",
+      videos: [
+        {
+          title: "Burner Control Panel (BMS)",
+          src: "videos/videos/Burner Conrol Pannel (BMS) Cut from from 2.30 upto 3.55.mp4",
+          tag: "BMS Control Panel"
+        },
+        {
+          title: "Dissolved Acetylene Burner — 1",
+          src: "videos/videos/Dissolved Acetelene Burner-1-1.mp4",
+          tag: "Dissolved Acetylene Burner"
+        },
+        {
+          title: "Dissolved Acetylene Burner — 2",
+          src: "videos/videos/Dissolved Acetelene Burner-1-2.mp4",
+          tag: "Dissolved Acetylene Burner"
+        },
+        {
+          title: "HMCT Installation",
+          src: "videos/videos/HMCT Installation.mp4",
+          tag: "HMCT Installation"
+        }
+      ]
     }
   ]
 };

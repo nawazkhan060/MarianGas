@@ -68,37 +68,16 @@
 
       <div class="row g-4" id="installationsGrid"></div>
 
-      <!-- Field Videos Showcase (Tablet Frame + Centered Mobile Phone Frame) -->
+      <!-- Categorized Field Videos Showcase -->
       <div class="mt-5 pt-4 border-top">
         <div class="text-center mb-4">
           <span class="section-eyebrow mb-2">Live Engineering Action</span>
           <h3 class="section-title h2 mb-1">Field Commissioning Videos</h3>
+          <p class="text-secondary small mb-0 mx-auto" style="max-width: 620px;">
+            Browse site commissioning reels grouped by Copper Pipelines, LPG Installations, Oxygen Pipelines, and Burner &amp; BMS Control Panels.
+          </p>
         </div>
-        <div class="mb-5">
-          <div class="tablet-mockup-frame">
-            <span class="tablet-camera-dot" aria-hidden="true"></span>
-            <div class="tablet-screen">
-              <video autoplay muted loop playsinline preload="metadata">
-                <source src="installations/horizontal-video.mp4" type="video/mp4">
-                <source src="installations/sos.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
-        </div>
-        <div class="text-center">
-          <div class="phone-mockup-frame">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="phone-screen">
-              <video autoplay muted loop playsinline preload="metadata">
-                <source src="installations/vertical-video.mp4" type="video/mp4">
-                <source src="installations/sos.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video>
-            </div>
-            <div class="phone-home-bar" aria-hidden="true"></div>
-          </div>
-        </div>
+        <div id="instFieldVideosRoot"></div>
       </div>
     </div>
   </section>
@@ -184,6 +163,7 @@
 
       renderPills();
       renderGrid();
+      window.renderFieldVideos("instFieldVideosRoot");
 
       // 3. All 13 Sectors Continuous Running Carousel (Light Theme)
       const instSectorHtml = (s, idx) => `

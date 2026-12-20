@@ -15,6 +15,9 @@
     if (/^(products|installations)\//i.test(path) && /\.(jpg|jpeg|png)$/i.test(path)) {
       return encodeURI("assets/opt/" + path);
     }
+    if (/^videos\//i.test(path) && /\.mp4$/i.test(path)) {
+      return encodeURI("assets/opt/" + path);
+    }
     return encodeURI(path);
   }
 
@@ -577,55 +580,109 @@
     }
   };
 
-  function initCustomVideoPlayers() {
-    const screens = document.querySelectorAll(".tablet-screen, .phone-screen");
-    screens.forEach((screen) => {
-      const video = screen.querySelector("video");
-      if (!video || screen.querySelector(".custom-video-controls")) return;
+  function formatVideoTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const total = Math.floor(sec);
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  function initCustomVideoPlayers(rootEl = document) {
+    const stages = rootEl.querySelectorAll(".marian-video-stage");
+    stages.forEach((stage) => {
+      const video = stage.querySelector("video");
+      if (!video || stage.querySelector(".custom-video-controls")) return;
 
       video.removeAttribute("controls");
-      video.volume = 0.7;
+      video.volume = 0.8;
+
+      const centerPlayBtn = document.createElement("button");
+      centerPlayBtn.type = "button";
+      centerPlayBtn.className = "vid-center-play";
+      centerPlayBtn.setAttribute("aria-label", "Play Video");
+      centerPlayBtn.innerHTML = '<i class="bi bi-play-fill"></i>';
+      stage.appendChild(centerPlayBtn);
+
+      const loaderEl = document.createElement("div");
+      loaderEl.className = "vid-custom-loader";
+      loaderEl.setAttribute("aria-live", "polite");
+      loaderEl.innerHTML = `
+        <span class="vid-loader-spinner" aria-hidden="true"></span>
+        <span class="vid-loader-label">Loading video...</span>
+      `;
+      stage.appendChild(loaderEl);
 
       const bar = document.createElement("div");
       bar.className = "custom-video-controls";
       bar.innerHTML = `
-        <div class="vid-ctrl-group">
-          <button type="button" class="vid-ctrl-btn is-primary" data-action="toggle-play" aria-label="Play or Pause Video">
-            <i class="bi bi-pause-fill"></i>
-          </button>
-          <span class="text-white small fw-semibold d-none d-sm-inline" style="font-size: 0.75rem;">Field Video</span>
+        <div class="vid-seek-row">
+          <div class="vid-seek-wrap">
+            <div class="vid-seek-track">
+              <div class="vid-seek-buffered"></div>
+              <div class="vid-seek-fill"></div>
+            </div>
+            <input type="range" class="vid-seek-slider" min="0" max="1000" step="1" value="0" aria-label="Seek video timeline">
+          </div>
+          <span class="vid-time-display">0:00 / 0:00</span>
         </div>
-        <div class="vid-ctrl-group">
-          <button type="button" class="vid-ctrl-btn" data-action="toggle-mute" aria-label="Mute or Unmute Video">
-            <i class="bi bi-volume-mute-fill"></i>
-          </button>
-          <input type="range" class="vid-volume-slider" min="0" max="1" step="0.05" value="0" aria-label="Volume control">
+        <div class="vid-ctrl-bar-bottom">
+          <div class="vid-ctrl-group">
+            <button type="button" class="vid-ctrl-btn is-primary" data-action="toggle-play" aria-label="Play or Pause Video">
+              <i class="bi bi-play-fill"></i>
+            </button>
+            <button type="button" class="vid-ctrl-btn is-skip" data-action="skip-back" aria-label="Skip backward 10 seconds" title="Back 10s">
+              <i class="bi bi-arrow-counterclockwise"></i><span>10s</span>
+            </button>
+            <button type="button" class="vid-ctrl-btn is-skip" data-action="skip-forward" aria-label="Skip forward 10 seconds" title="Forward 10s">
+              <span>10s</span><i class="bi bi-arrow-clockwise"></i>
+            </button>
+          </div>
+          <div class="vid-ctrl-group">
+            <button type="button" class="vid-ctrl-btn" data-action="toggle-mute" aria-label="Mute or Unmute Video">
+              <i class="bi bi-volume-up-fill"></i>
+            </button>
+            <input type="range" class="vid-volume-slider" min="0" max="1" step="0.05" value="0.8" aria-label="Volume control">
+            <button type="button" class="vid-ctrl-btn" data-action="fullscreen" aria-label="Fullscreen Video" title="Fullscreen">
+              <i class="bi bi-arrows-fullscreen"></i>
+            </button>
+          </div>
         </div>
       `;
-      screen.appendChild(bar);
+      stage.appendChild(bar);
 
       const playBtn = bar.querySelector('[data-action="toggle-play"]');
       const playIcon = playBtn.querySelector("i");
+      const skipBackBtn = bar.querySelector('[data-action="skip-back"]');
+      const skipFwdBtn = bar.querySelector('[data-action="skip-forward"]');
       const muteBtn = bar.querySelector('[data-action="toggle-mute"]');
       const muteIcon = muteBtn.querySelector("i");
       const volSlider = bar.querySelector(".vid-volume-slider");
+      const fsBtn = bar.querySelector('[data-action="fullscreen"]');
+      const fsIcon = fsBtn.querySelector("i");
+      const seekSlider = bar.querySelector(".vid-seek-slider");
+      const seekFill = bar.querySelector(".vid-seek-fill");
+      const seekBuffered = bar.querySelector(".vid-seek-buffered");
+      const timeDisplay = bar.querySelector(".vid-time-display");
 
-      let lastVolume = 0.7;
-      let userPaused = false;
+      let lastVolume = 0.8;
       let hideTimer = null;
+      let isSeeking = false;
 
       function showControlsTemporarily() {
-        screen.classList.add("controls-visible");
+        stage.classList.add("controls-visible");
         clearTimeout(hideTimer);
         hideTimer = setTimeout(() => {
           if (!video.paused) {
-            screen.classList.remove("controls-visible");
+            stage.classList.remove("controls-visible");
           }
-        }, 4000);
+        }, 3500);
       }
 
       function syncPlayUi() {
-        playIcon.className = video.paused ? "bi bi-play-fill" : "bi bi-pause-fill";
+        const paused = video.paused;
+        stage.classList.toggle("is-playing", !paused);
+        playIcon.className = paused ? "bi bi-play-fill" : "bi bi-pause-fill";
       }
 
       function syncAudioUi() {
@@ -640,37 +697,113 @@
         }
       }
 
+      function syncTimelineUi() {
+        const dur = video.duration;
+        const cur = video.currentTime || 0;
+        if (Number.isFinite(dur) && dur > 0) {
+          if (!isSeeking) {
+            const pct = Math.min(100, Math.max(0, (cur / dur) * 100));
+            seekSlider.value = String(Math.round(pct * 10));
+            seekFill.style.width = `${pct}%`;
+          }
+          if (video.buffered && video.buffered.length > 0) {
+            const bufEnd = video.buffered.end(video.buffered.length - 1);
+            const bufPct = Math.min(100, Math.max(0, (bufEnd / dur) * 100));
+            seekBuffered.style.width = `${bufPct}%`;
+          }
+          timeDisplay.textContent = `${formatVideoTime(cur)} / ${formatVideoTime(dur)}`;
+        } else {
+          timeDisplay.textContent = `${formatVideoTime(cur)} / 0:00`;
+        }
+      }
+
+      function pauseOtherVideos() {
+        document.querySelectorAll(".marian-video-stage video").forEach((other) => {
+          if (other !== video && !other.paused) {
+            other.pause();
+          }
+        });
+      }
+
+      function setLoading(isLoading) {
+        stage.classList.toggle("is-loading", isLoading);
+      }
+
       function togglePlay() {
         if (video.paused) {
-          userPaused = false;
-          video.play().catch(() => {});
-          showControlsTemporarily();
+          pauseOtherVideos();
+          if (video.readyState < 3) setLoading(true);
+          video.play().then(() => {
+            setLoading(false);
+            showControlsTemporarily();
+          }).catch(() => {
+            setLoading(false);
+          });
         } else {
-          userPaused = true;
           video.pause();
-          screen.classList.add("controls-visible");
+          stage.classList.add("controls-visible");
           clearTimeout(hideTimer);
         }
       }
+
+      function skipSeconds(delta) {
+        const dur = Number.isFinite(video.duration) ? video.duration : 0;
+        const target = Math.max(0, dur > 0 ? Math.min(dur, (video.currentTime || 0) + delta) : (video.currentTime || 0) + delta);
+        video.currentTime = target;
+        syncTimelineUi();
+        showControlsTemporarily();
+      }
+
+      centerPlayBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        togglePlay();
+      });
 
       playBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         togglePlay();
       });
 
+      skipBackBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        skipSeconds(-10);
+      });
+
+      skipFwdBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        skipSeconds(10);
+      });
+
+      seekSlider.addEventListener("input", (e) => {
+        e.stopPropagation();
+        isSeeking = true;
+        const pct = parseFloat(seekSlider.value) / 10;
+        seekFill.style.width = `${pct}%`;
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          const previewSec = (pct / 100) * video.duration;
+          timeDisplay.textContent = `${formatVideoTime(previewSec)} / ${formatVideoTime(video.duration)}`;
+        }
+        showControlsTemporarily();
+      });
+
+      seekSlider.addEventListener("change", (e) => {
+        e.stopPropagation();
+        const pct = parseFloat(seekSlider.value) / 1000;
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          video.currentTime = pct * video.duration;
+        }
+        isSeeking = false;
+        showControlsTemporarily();
+      });
+
       video.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (screen.classList.contains("controls-visible")) {
-          screen.classList.remove("controls-visible");
-          clearTimeout(hideTimer);
-        } else {
-          showControlsTemporarily();
-        }
+        togglePlay();
       });
 
       document.addEventListener("click", (e) => {
-        if (!screen.contains(e.target) && !video.paused) {
-          screen.classList.remove("controls-visible");
+        if (!stage.contains(e.target) && !video.paused) {
+          stage.classList.remove("controls-visible");
           clearTimeout(hideTimer);
         }
       });
@@ -680,14 +813,33 @@
         showControlsTemporarily();
       });
 
+      video.addEventListener("loadstart", () => {
+        if (!video.paused) setLoading(true);
+      });
+      video.addEventListener("waiting", () => setLoading(true));
+      video.addEventListener("seeking", () => {
+        if (!video.paused) setLoading(true);
+      });
+      video.addEventListener("canplay", () => setLoading(false));
+      video.addEventListener("playing", () => {
+        setLoading(false);
+        syncPlayUi();
+      });
+      video.addEventListener("seeked", () => setLoading(false));
+      video.addEventListener("loadedmetadata", syncTimelineUi);
+      video.addEventListener("timeupdate", syncTimelineUi);
+      video.addEventListener("progress", syncTimelineUi);
       video.addEventListener("play", syncPlayUi);
-      video.addEventListener("pause", syncPlayUi);
+      video.addEventListener("pause", () => {
+        setLoading(false);
+        syncPlayUi();
+      });
 
       muteBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         if (video.muted || video.volume === 0) {
           video.muted = false;
-          video.volume = lastVolume > 0 ? lastVolume : 0.7;
+          video.volume = lastVolume > 0 ? lastVolume : 0.8;
         } else {
           lastVolume = video.volume;
           video.muted = true;
@@ -711,32 +863,127 @@
         showControlsTemporarily();
       });
 
-      video._userPausedCheck = () => userPaused;
+      fsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (document.fullscreenElement === stage) {
+          document.exitFullscreen().catch(() => {});
+        } else if (stage.requestFullscreen) {
+          stage.requestFullscreen().catch(() => {});
+        } else if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen();
+        }
+        showControlsTemporarily();
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        const isFs = document.fullscreenElement === stage;
+        fsIcon.className = isFs ? "bi bi-fullscreen-exit" : "bi bi-arrows-fullscreen";
+      });
+
       syncPlayUi();
       syncAudioUi();
+      syncTimelineUi();
     });
   }
 
   function initSmartVideoPlayback() {
-    const videos = document.querySelectorAll("video[autoplay]");
+    const videos = document.querySelectorAll(".marian-video-stage video");
     if (!videos.length || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const vid = entry.target;
-          if (entry.isIntersecting) {
-            if (!vid._userPausedCheck || !vid._userPausedCheck()) {
-              vid.play().catch(() => {});
-            }
-          } else {
-            vid.pause();
+          if (!entry.isIntersecting && !entry.target.paused) {
+            entry.target.pause();
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
     videos.forEach((v) => observer.observe(v));
   }
+
+  window.renderFieldVideos = function (containerId) {
+    const root = document.getElementById(containerId);
+    if (!root || !DATA.videoGroups) return;
+
+    let activeGroup = "All";
+
+    const render = () => {
+      const visibleGroups = activeGroup === "All"
+        ? DATA.videoGroups
+        : DATA.videoGroups.filter((g) => g.id === activeGroup);
+
+      const pillsHtml = `
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+          <button type="button" class="filter-pill ${activeGroup === "All" ? "active" : ""}" data-video-group="All">
+            All Videos (${DATA.videoGroups.reduce((sum, g) => sum + g.videos.length, 0)})
+          </button>
+          ${DATA.videoGroups
+            .map((g) => `
+              <button type="button" class="filter-pill ${activeGroup === g.id ? "active" : ""}" data-video-group="${g.id}">
+                <i class="bi ${g.icon} me-1"></i>${g.heading} (${g.videos.length})
+              </button>
+            `)
+            .join("")}
+        </div>
+      `;
+
+      const groupsHtml = visibleGroups
+        .map((group) => `
+          <div class="video-group-block mb-4">
+            <div class="video-group-header">
+              <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span class="sector-icon-badge" style="width: 36px; height: 36px; font-size: 1rem;">
+                    <i class="bi ${group.icon}"></i>
+                  </span>
+                  <h4 class="font-display fw-bold text-dark mb-0">${group.heading}</h4>
+                </div>
+                <p class="small text-secondary mb-0">${group.description}</p>
+              </div>
+              <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-2 fw-semibold">
+                ${group.videos.length} Video${group.videos.length > 1 ? "s" : ""}
+              </span>
+            </div>
+            <div class="row g-3 g-md-4">
+              ${group.videos
+                .map((vid) => `
+                  <div class="col-md-6 ${group.videos.length >= 3 ? "col-xl-4" : ""}">
+                    <div class="marian-video-card">
+                      <div class="marian-video-stage">
+                        <video playsinline loop preload="metadata">
+                          <source src="${safeUrl(vid.src)}" type="video/mp4">
+                          Your browser does not support HTML5 video.
+                        </video>
+                      </div>
+                      <div class="marian-video-meta">
+                        <div class="fw-bold text-dark small lh-sm">${vid.title}</div>
+                        <span class="badge bg-light text-secondary border flex-shrink-0">${vid.tag}</span>
+                      </div>
+                    </div>
+                  </div>
+                `)
+                .join("")}
+            </div>
+          </div>
+        `)
+        .join("");
+
+      root.innerHTML = pillsHtml + groupsHtml;
+
+      root.querySelectorAll("[data-video-group]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeGroup = btn.getAttribute("data-video-group");
+          render();
+        });
+      });
+
+      initCustomVideoPlayers(root);
+      initSmartVideoPlayback();
+    };
+
+    render();
+  };
 
   // Call Number Selection Pop-up Modal
   function renderCallPickerModal() {
