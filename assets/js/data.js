@@ -109,6 +109,13 @@ window.MARIAN_DATA = {
       tag: "Multi-Point SS Header",
       featured: true
     },
+    {
+      name: "Low Pressure Gas Train",
+      category: "Vaporizers & Manifolds",
+      image: "products/Low Pressure Gas Train.jpeg",
+      tag: "Strainer, Dual Regulators & Safety Shut-Off",
+      featured: true
+    },
     // Regulators
     {
       name: "High Pressure Regulator",
@@ -472,6 +479,18 @@ window.MARIAN_DATA = {
       tag: "Butt-Weld Elbows, Tees & Pipe Clamps"
     },
     {
+      name: "MS Seamless Fittings (BW)",
+      category: "Pipe Fittings & Unions",
+      image: "products/MS Seamless Fittings (BW).jpeg",
+      tag: "Butt-Weld Elbows & Tees"
+    },
+    {
+      name: "Pipe Clamps",
+      category: "Pipe Fittings & Unions",
+      image: "products/Pipe clamps.jpeg",
+      tag: "Heavy-Duty Pipeline Support Clamps"
+    },
+    {
       name: "MS Pipe Fittings (SW)",
       category: "Pipe Fittings & Unions",
       image: "products/MS Pipe Fittings (SW).jpeg",
@@ -738,6 +757,41 @@ window.MARIAN_DATA = {
       location: "Turnkey Industrial Skid",
       image: "installations/hot water bath vaporaiser with complete assembly.jpeg",
       description: "Pre-assembled mobile hot water-bath LPG vaporizer skid complete with dual-stage regulators, liquid trap, pressure gauges, and manifold header."
+    },
+    {
+      title: "Vapo Right WBCV Compact Water-Bath Vaporizer",
+      sector: "Vaporizers & Gas Banks",
+      location: "Industrial & Commercial Skid",
+      image: "installations/vaporizer.jpeg",
+      description: "Compact GASSOL Vapo Right WBCV water-bath LPG vaporizer with flameproof control panel, strainer, solenoid valve, and safety relief."
+    },
+    {
+      title: "Commercial Kitchen LPG Pipeline & Burner Line",
+      sector: "Hotel, Bakery & Commercial",
+      location: "Commercial Kitchen Facility",
+      image: "installations/WhatsApp Image 2026-12-20 at 13.23.14 (1).jpeg",
+      description: "Complete stainless kitchen cooking line with yellow-coded LPG distribution risers, individual regulators, isolation valves, and exhaust hoods."
+    },
+    {
+      title: "Dry LPG Vaporizer & Manifold Room with Fire Safety",
+      sector: "Vaporizers & Gas Banks",
+      location: "Commercial & Hospitality Utility Room",
+      image: "installations/WhatsApp Image 2026-12-20 at 13.23.14 (2).jpeg",
+      description: "Compact dry electric LPG vaporizer installation with color-coded liquid/vapour manifolds, pressure gauges, and modular fire suppression cylinders."
+    },
+    {
+      title: "Stainless Steel Water-Bath Vaporizer & LOT Manifold",
+      sector: "Vaporizers & Gas Banks",
+      location: "Industrial Manufacturing Plant",
+      image: "installations/WhatsApp Image 2026-12-20 at 13.23.14 (4).jpeg",
+      description: "Skid-mounted stainless steel water-bath LPG vaporizer with flameproof control panels, multi-cylinder LOT pigtail header, and outdoor pipeline riser."
+    },
+    {
+      title: "Twin Safecon Water-Bath Vaporizer & Regulator Skid",
+      sector: "Vaporizers & Gas Banks",
+      location: "Industrial Manufacturing Hub",
+      image: "installations/WhatsApp Image 2026-12-20 at 13.23.15.jpeg",
+      description: "Twin Safecon EasyVap LPG vaporizers feeding a dual-stage regulator manifold skid with pressure gauges and isolation valves."
     },
     {
       title: "Twin Compact Water-Bath Vaporizer Skid",
