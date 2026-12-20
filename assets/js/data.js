@@ -771,7 +771,7 @@ window.MARIAN_DATA = {
       title: "Hot Mix Plant Bulk LPG Bank & Burner",
       sector: "Hot Mix Plants",
       location: "Highway Asphalt Plant",
-      image: "installations/DSC03544.JPG",
+      image: "installations/hero.jpeg",
       description: "Turnkey 40+ cylinder LPG manifold yard feeding an automated rotary drum burner train."
     },
     {
