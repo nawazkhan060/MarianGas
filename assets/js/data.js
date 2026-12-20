@@ -39,12 +39,6 @@ window.MARIAN_DATA = {
       badge: "Industrial Burner Systems",
       title: "High-Velocity Multi-Burner LPG Heating Line",
       subtitle: "Synchronized multi-burner LPG heating with air-gas ratio control."
-    },
-    {
-      image: "installations/DSC03544.JPG",
-      badge: "Turnkey Hot Mix Plant Systems",
-      title: "Hot Mix Plant Bulk LPG Bank & Rotary Drum Burner",
-      subtitle: "Complete LPG cylinder bank, vaporizer, gas train and burner engineered for heating asphalt in the rotary drum."
     }
   ],
 
