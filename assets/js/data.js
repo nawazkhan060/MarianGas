@@ -1009,7 +1009,8 @@ window.MARIAN_DATA = {
         {
           title: "Copper Gas Pipeline Installation",
           src: "videos/copper pipleline installtion/VN20261220_234313.mp4",
-          tag: "Copper Pipelines"
+          tag: "Copper Pipelines",
+          portrait: true
         }
       ]
     },
@@ -1037,7 +1038,8 @@ window.MARIAN_DATA = {
         {
           title: "Industrial LPG Distribution Line — Site 4",
           src: "videos/lpg installation/VN20261220_232544.mp4",
-          tag: "LPG Installations"
+          tag: "LPG Installations",
+          portrait: true
         }
       ]
     },
@@ -1050,17 +1052,20 @@ window.MARIAN_DATA = {
         {
           title: "Oxygen Manifold & Header Line — Site 1",
           src: "videos/oxygen/VN20261220_214101.mp4",
-          tag: "Oxygen Pipelines"
+          tag: "Oxygen Pipelines",
+          portrait: true
         },
         {
           title: "Industrial Oxygen Supply System — Site 2",
           src: "videos/oxygen/VN20261220_220604.mp4",
-          tag: "Oxygen Pipelines"
+          tag: "Oxygen Pipelines",
+          portrait: true
         },
         {
           title: "High-Pressure Oxygen Distribution — Site 3",
           src: "videos/oxygen/VN20261220_222603.mp4",
-          tag: "Oxygen Pipelines"
+          tag: "Oxygen Pipelines",
+          portrait: true
         }
       ]
     },

@@ -826,7 +826,14 @@
         syncPlayUi();
       });
       video.addEventListener("seeked", () => setLoading(false));
-      video.addEventListener("loadedmetadata", syncTimelineUi);
+      video.addEventListener("loadedmetadata", () => {
+        if (video.videoHeight > video.videoWidth) {
+          stage.classList.add("is-portrait");
+          const card = stage.closest(".marian-video-card");
+          if (card) card.classList.add("is-portrait");
+        }
+        syncTimelineUi();
+      });
       video.addEventListener("timeupdate", syncTimelineUi);
       video.addEventListener("progress", syncTimelineUi);
       video.addEventListener("play", syncPlayUi);
@@ -945,12 +952,12 @@
                 ${group.videos.length} Video${group.videos.length > 1 ? "s" : ""}
               </span>
             </div>
-            <div class="row g-3 g-md-4">
+            <div class="row g-3 g-md-4 align-items-center">
               ${group.videos
                 .map((vid) => `
                   <div class="col-md-6 ${group.videos.length >= 3 ? "col-xl-4" : ""}">
-                    <div class="marian-video-card">
-                      <div class="marian-video-stage">
+                    <div class="marian-video-card ${vid.portrait ? "is-portrait" : ""}">
+                      <div class="marian-video-stage ${vid.portrait ? "is-portrait" : ""}">
                         <video playsinline loop preload="metadata">
                           <source src="${safeUrl(vid.src)}" type="video/mp4">
                           Your browser does not support HTML5 video.

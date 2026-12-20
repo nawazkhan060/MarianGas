@@ -1022,6 +1022,13 @@ body {
   flex-direction: column;
 }
 
+.marian-video-card.is-portrait {
+  max-width: 330px;
+  width: 100%;
+  margin: 0 auto;
+  height: auto;
+}
+
 .marian-video-card:hover {
   transform: translateY(-4px);
   border-color: rgba(200, 30, 30, 0.45);
@@ -1033,6 +1040,11 @@ body {
   background: radial-gradient(circle at center, #1a1f29 0%, #0b0d12 100%);
   position: relative;
   overflow: hidden;
+}
+
+.marian-video-card.is-portrait .marian-video-stage,
+.marian-video-stage.is-portrait {
+  aspect-ratio: 9 / 16;
 }
 
 .marian-video-stage video {
