@@ -184,6 +184,12 @@ window.MARIAN_DATA = {
       category: "Regulators",
       image: "products/Industrial Gas Regulator second Stage.jpeg"
     },
+    {
+      name: "Adjustable Regulators (Brass Body)",
+      category: "Regulators",
+      image: "products/Adjustable Regulators (Brass Body).jpeg",
+      tag: "Heavy-Duty Brass"
+    },
     // Valves
     {
       name: "Actuator Valve",
@@ -198,6 +204,12 @@ window.MARIAN_DATA = {
       image: "products/solonoid walve.jpeg",
       tag: "Gas Train Interlock",
       featured: true
+    },
+    {
+      name: "M-16 MADAS Solenoid Valve (Manual Reset 24VDC)",
+      category: "Valves",
+      image: "products/M-16 MADAS Solenoid Valve, Manual Reset 24Vdc.jpeg",
+      tag: "DN25 • 6 Bar • Made in Italy"
     },
     {
       name: "Class 800 CS Valve",
@@ -228,6 +240,31 @@ window.MARIAN_DATA = {
       category: "Valves",
       image: "products/ball walve Male x Female.JPG",
       tag: "Compact Inline Valve"
+    },
+    {
+      name: "Globe Valve",
+      category: "Valves",
+      image: "products/Globe valve.jpeg"
+    },
+    {
+      name: "SS Ball Valves",
+      category: "Valves",
+      image: "products/SS Ball Valves.jpeg"
+    },
+    {
+      name: "Flanged End Ball Valve",
+      category: "Valves",
+      image: "products/Flanged End Ball Valve.jpeg"
+    },
+    {
+      name: "Flow Control Valve (NCV)",
+      category: "Valves",
+      image: "products/Flow Control-Needle Control Valves.jpeg"
+    },
+    {
+      name: "LOT Ball Valve",
+      category: "Valves",
+      image: "products/LOT Ball Valve.jpeg"
     },
     {
       name: "Ratio Valve",
@@ -261,44 +298,19 @@ window.MARIAN_DATA = {
       tag: "Backflow Prevention"
     },
     {
+      name: "LOT NRV 0.5 Inch",
+      category: "Valves",
+      image: "products/LOT NRV 0.5 Inch.JPG",
+      tag: "Brass Backflow Check Valve"
+    },
+    {
       name: "VOT NRV",
       category: "Valves",
       image: "products/VOTNRV.JPG",
       tag: "Backflow Prevention"
     },
     {
-      name: "Needle Control Valve",
-      category: "Valves",
-      image: "products/ncv (1).JPG",
-      tag: "Precision Flow Control"
-    },
-    {
-      name: "Globe valve",
-      category: "Valves",
-      image: "products/Globe valve.jpeg"
-    },
-    {
-      name: "SS Ball Valves",
-      category: "Valves",
-      image: "products/SS Ball Valves.jpeg"
-    },
-    {
-      name: "Flanged End Ball Valve",
-      category: "Valves",
-      image: "products/Flanged End Ball Valve.jpeg"
-    },
-    {
-      name: "Flow Control / Needle Control Valves",
-      category: "Valves",
-      image: "products/Flow Control-Needle Control Valves.jpeg"
-    },
-    {
-      name: "LOT Ball Valve",
-      category: "Valves",
-      image: "products/LOT Ball Valve.jpeg"
-    },
-    {
-      name: "LOT NRV for Jumbo/Sumo/Hippo Cylinders",
+      name: "LOT NRV 3/4 Inch for Jumbo/Sumo/Hippo Cylinders",
       category: "Valves",
       image: "products/LOT NRV for Jumbo-Sumo-Hippo Cylinders.jpeg"
     },
@@ -323,10 +335,22 @@ window.MARIAN_DATA = {
       tag: "Commercial & Plant"
     },
     {
+      name: "Flow Meter with EVC",
+      category: "Flow Meters & Gauges",
+      image: "products/Flow meter with EVC.jpeg",
+      tag: "Electronic Volume Corrector"
+    },
+    {
       name: "Industrial Pressure Gauge",
       category: "Flow Meters & Gauges",
       image: "products/pressure Gauge.JPG",
       tag: "Glycerin Filled / Dry"
+    },
+    {
+      name: "Pressure Gauges (SS & MS Body)",
+      category: "Flow Meters & Gauges",
+      image: "products/Pressure gauges.jpeg",
+      tag: "Glycerine & Non-Glycerine Range"
     },
     // Hoses & Pigtails
     {
@@ -383,16 +407,40 @@ window.MARIAN_DATA = {
       image: "products/SC Adaptor.jpeg"
     },
     {
-      name: "Oxygen Bullnose with Nut",
+      name: "SC Adaptor (Unreduced Pressure)",
+      category: "Adapters & Couplings",
+      image: "products/SC Adaptor,,,.jpeg",
+      tag: "Brass Thread • Unitech"
+    },
+    {
+      name: "Oxygen Bullnose (SS) With Brass CP Nut",
       category: "Adapters & Couplings",
       image: "products/Oxygen Bullnose with Nut.jpeg"
     },
+    {
+      name: "Oxygen Bullnose with Nut (Brass)",
+      category: "Adapters & Couplings",
+      image: "products/Oxygen Bullnose with Nut (Brass).JPG",
+      tag: "Brass O₂ Cylinder Coupling"
+    },
     // Pipe Fittings & Unions
     {
-      name: "Pipeline Union",
+      name: "Pipeline Pin Union 1/2 Inch",
       category: "Pipe Fittings & Unions",
       image: "products/Pipeline Union.JPG",
       tag: "MS / SS Line Coupling"
+    },
+    {
+      name: "Pipeline Pin Union 1 Inch",
+      category: "Pipe Fittings & Unions",
+      image: "products/Pipleline Pin Union 1 inch.JPG",
+      tag: "Heavy-Duty Line Coupling"
+    },
+    {
+      name: "Pipeline Pin Union 1.5 Inch",
+      category: "Pipe Fittings & Unions",
+      image: "products/Pipe Line Pin Unions.jpeg",
+      tag: "High-Flow Line Coupling"
     },
     {
       name: "Brass Gas Fittings",
@@ -407,14 +455,33 @@ window.MARIAN_DATA = {
       tag: "Industrial Hose Nozzles"
     },
     {
-      name: "Pipe Line Pin Unions",
-      category: "Pipe Fittings & Unions",
-      image: "products/Pipe Line Pin Unions.jpeg"
-    },
-    {
       name: "Hydraulic/High Pressure Fittings",
       category: "Pipe Fittings & Unions",
       image: "products/Hydraulic-High Pressure Fittings.jpeg"
+    },
+    {
+      name: "Meter Fittings",
+      category: "Pipe Fittings & Unions",
+      image: "products/Meter Fittings.jpeg",
+      tag: "Flow Meter Union & Gasket Set"
+    },
+    {
+      name: "MS Fittings (BW) & Clamps",
+      category: "Pipe Fittings & Unions",
+      image: "products/MS Fittings (BW) And Clamps.jpeg",
+      tag: "Butt-Weld Elbows, Tees & Pipe Clamps"
+    },
+    {
+      name: "MS Pipe Fittings (SW)",
+      category: "Pipe Fittings & Unions",
+      image: "products/MS Pipe Fittings (SW).jpeg",
+      tag: "Socket-Weld Elbows, Caps & Nipples"
+    },
+    {
+      name: "SS Pipe Fittings & Flanges",
+      category: "Pipe Fittings & Unions",
+      image: "products/SS Fittings.jpeg",
+      tag: "Stainless Steel Flanges, Elbows & U-Bolts"
     },
     // Filters, Strainers & Safety
     {
@@ -505,6 +572,12 @@ window.MARIAN_DATA = {
       image: "products/Torch Burner (2).JPG",
       tag: "Commercial Kitchen & Process"
     },
+    {
+      name: "Infrared Burners (VAPA)",
+      category: "Burners",
+      image: "products/Infrared Burners (VAPA).jpeg",
+      tag: "Ceramic & SS Mesh • 100–1500 mbar LPG"
+    },
     // Laboratory Gas Equipment
     {
       name: "Laboratory Bunsen Burner",
@@ -549,6 +622,12 @@ window.MARIAN_DATA = {
       category: "Automation & Controls",
       image: "products/leak detector.jpeg",
       tag: "Continuous Monitoring"
+    },
+    {
+      name: "Gas Empty / Full Alarm Panel",
+      category: "Automation & Controls",
+      image: "products/Gas Empty Full Alarm Pannel.jpeg",
+      tag: "Industrial Siren & Bank Indicator"
     },
     {
       name: "Ignitor & Flame Sensor",
@@ -653,6 +732,13 @@ window.MARIAN_DATA = {
   ],
 
   installations: [
+    {
+      title: "Hot Water Bath Vaporizer with Complete Assembly",
+      sector: "Vaporizers & Gas Banks",
+      location: "Turnkey Industrial Skid",
+      image: "installations/hot water bath vaporaiser with complete assembly.jpeg",
+      description: "Pre-assembled mobile hot water-bath LPG vaporizer skid complete with dual-stage regulators, liquid trap, pressure gauges, and manifold header."
+    },
     {
       title: "Twin Compact Water-Bath Vaporizer Skid",
       sector: "Vaporizers & Gas Banks",
