@@ -34,15 +34,59 @@ function db(): PDO
         throw new RuntimeException('config.php is missing. Copy config.sample.php to config.php and fill it in.');
     }
     $c = config('db');
-    $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $c['host'], (int) ($c['port'] ?? 3306), $c['name']);
-    $pdo = new PDO($dsn, $c['user'], $c['pass'], [
+    $host = (string) $c['host'];
+    // Shared hosts often accept only the socket ("localhost") or only TCP ("127.0.0.1"); try the other if refused.
+    $hosts = [$host];
+    if ($host === 'localhost') {
+        $hosts[] = '127.0.0.1';
+    } elseif ($host === '127.0.0.1') {
+        $hosts[] = 'localhost';
+    }
+    $options = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
-    ]);
+    ];
+    $lastError = null;
+    foreach ($hosts as $tryHost) {
+        $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $tryHost, (int) ($c['port'] ?? 3306), $c['name']);
+        try {
+            $pdo = new PDO($dsn, $c['user'], $c['pass'], $options);
+            break;
+        } catch (PDOException $err) {
+            $lastError = $err;
+            // 2002 = cannot reach the server; anything else (wrong password, unknown database) won't be fixed by another host.
+            if ((int) ($err->errorInfo[1] ?? 0) !== 2002 && strpos($err->getMessage(), '[2002]') === false) {
+                break;
+            }
+        }
+    }
+    if (!$pdo instanceof PDO) {
+        error_log('Database connection failed: ' . $lastError->getMessage());
+        throw new RuntimeException(database_error_hint($lastError));
+    }
     // Keep MySQL times (NOW(), TIMESTAMP columns) in the same zone as PHP (India).
     $pdo->exec("SET time_zone = '+05:30'");
     return $pdo;
+}
+
+/** Turn a PDO connection error into a message that says what to fix in config.php. */
+function database_error_hint(PDOException $err): string
+{
+    $msg = $err->getMessage();
+    if (strpos($msg, '[1045]') !== false) {
+        return 'Database login was refused: check the database user and password in config.php.';
+    }
+    if (strpos($msg, '[1049]') !== false) {
+        return 'Database not found: check the database name in config.php (it must match the hosting panel exactly).';
+    }
+    if (strpos($msg, '[1044]') !== false) {
+        return 'This database user has no access to the database: in the hosting panel, add the user to the database with All privileges.';
+    }
+    if (strpos($msg, '[2002]') !== false || strpos($msg, '[2003]') !== false || strpos($msg, '[2005]') !== false) {
+        return 'Could not reach the database server: check the database host in config.php (usually "localhost"; some hosts show a different MySQL host name in the panel).';
+    }
+    return 'Database connection failed: ' . $msg;
 }
 
 /** HTML-escape for output. */
