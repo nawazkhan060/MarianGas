@@ -66,7 +66,7 @@ admin_header('Log in');
         <input type="hidden" name="action" value="send">
         <label class="form-label fw-semibold" for="email">Email address</label>
         <input class="form-control form-control-lg mb-3" type="email" id="email" name="email" required autofocus autocomplete="email" placeholder="you@example.com">
-        <button class="btn btn-danger btn-lg w-100"><i class="bi bi-envelope-paper"></i> Send login code</button>
+        <button class="btn btn-danger btn-lg w-100" data-submit-label="Sending code… please wait"><i class="bi bi-envelope-paper"></i> Send login code</button>
         <p class="text-muted small mt-3 mb-0">We'll email you a 6-digit code. No password needed.</p>
       </form>
     <?php else: ?>
@@ -75,13 +75,13 @@ admin_header('Log in');
         <input type="hidden" name="action" value="verify">
         <label class="form-label fw-semibold" for="code">6-digit code sent to <?= e($_SESSION['pending_email']) ?></label>
         <input class="form-control form-control-lg text-center mb-3 otp-input" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*" required autofocus placeholder="••••••">
-        <button class="btn btn-danger btn-lg w-100"><i class="bi bi-shield-lock"></i> Log in</button>
+        <button class="btn btn-danger btn-lg w-100" data-submit-label="Checking code…"><i class="bi bi-shield-lock"></i> Log in</button>
       </form>
       <form method="post" class="mt-3 d-flex justify-content-between">
         <?= csrf_field() ?>
-        <button class="btn btn-link btn-sm p-0" name="action" value="restart">Use a different email</button>
+        <button class="btn btn-link btn-sm p-0" name="action" value="restart" data-submit-label="Please wait…">Use a different email</button>
         <input type="hidden" name="email" value="<?= e($_SESSION['pending_email']) ?>">
-        <button class="btn btn-link btn-sm p-0" name="action" value="send">Send a new code</button>
+        <button class="btn btn-link btn-sm p-0" name="action" value="send" data-submit-label="Sending new code…">Send a new code</button>
       </form>
     <?php endif; ?>
   </div>

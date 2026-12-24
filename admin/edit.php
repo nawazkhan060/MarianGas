@@ -171,7 +171,7 @@ admin_header(ucfirst($title), $key);
   <div class="card-footer bg-white d-flex flex-wrap gap-2 p-3">
     <button class="btn btn-danger" data-submit-label="Saving…"><i class="bi bi-check-lg"></i> Save</button>
     <?php if ($id === 0): ?>
-      <button class="btn btn-outline-danger" name="save_new" value="1"><i class="bi bi-plus-lg"></i> Save &amp; add another</button>
+      <button class="btn btn-outline-danger" name="save_new" value="1" data-submit-label="Saving…"><i class="bi bi-plus-lg"></i> Save &amp; add another</button>
     <?php endif; ?>
     <a href="list.php?e=<?= e($key) ?>" class="btn btn-link ms-auto">Cancel</a>
   </div>
