@@ -38,6 +38,24 @@
   window.marianShowToast = showToast;
   window.marianSafeUrl = safeUrl;
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  window.marianEsc = escapeHtml;
+
+  // Product card description: 2-line preview, "Read more" opens the full product pop-up
+  const CARD_DESC_LIMIT = 70;
+  window.marianCardDesc = function (p) {
+    const text = p.desc || p.tag || "";
+    if (!text) return `<div class="mb-3"></div>`;
+    const imgArg = p.image.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    const readMore = text.length > CARD_DESC_LIMIT
+      ? `<button type="button" class="card-read-more" onclick="openMarianPreview({image: '${escapeHtml(imgArg)}'})">Read more</button>`
+      : "";
+    return `<div class="small mb-3"><span class="card-desc-clamp card-red-desc">${escapeHtml(text)}</span>${readMore}</div>`;
+  };
+
   // 1. Render Top Bar + Navbar + Glowing Bottom Ribbon
   function renderNavbar() {
     const target = document.getElementById("site-header");
@@ -366,26 +384,14 @@
                       <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <h4 class="font-display fw-bold text-dark mb-1" id="previewModalTitle">Item Title</h4>
-                    <div class="small fw-semibold text-danger mb-2 mb-sm-3" id="previewModalSubtag">Industrial Grade Component</div>
-                    <p class="text-secondary small mb-3" id="previewModalDesc" style="line-height: 1.65;">
-                      Engineered and supplied with technical guidance by Marian Gas Parts &amp; Solutions.
-                    </p>
+                    <div class="mb-3" id="previewModalDescWrap">
+                      <div class="preview-red-desc" id="previewModalDesc"></div>
+                      <button type="button" class="card-read-more" id="previewDescToggle">Read more</button>
+                    </div>
 
-                    <div class="d-flex flex-column gap-2 mb-3 mb-sm-4">
-                      <div class="preview-feature-row">
-                        <i class="bi bi-shield-check text-danger fs-5 lh-1"></i>
-                        <div class="small">
-                          <div class="fw-bold text-dark">25+ Years Technical Guidance</div>
-                          <div class="text-muted">Proper sizing, pressure matching &amp; installation support.</div>
-                        </div>
-                      </div>
-                      <div class="preview-feature-row">
-                        <i class="bi bi-building-check text-danger fs-5 lh-1"></i>
-                        <div class="small">
-                          <div class="fw-bold text-dark">Proven Across 2,800+ Sites</div>
-                          <div class="text-muted">Ready spares &amp; turnkey pipeline commissioning available.</div>
-                        </div>
-                      </div>
+                    <div class="preview-feature-row mb-3 mb-sm-4">
+                      <i class="bi bi-question-circle text-danger fs-5 lh-1"></i>
+                      <div class="small" style="line-height: 1.6;" id="previewHelpBlock"></div>
                     </div>
                   </div>
 
@@ -397,8 +403,8 @@
                         </button>
                       </div>
                       <div class="col-6">
-                        <a href="contact.html" class="btn-outline-brand w-100 py-2.5 small">
-                          <i class="bi bi-envelope-fill"></i> Enquiry Form
+                        <a href="#" id="previewWhatsappBtn" target="_blank" rel="noopener" class="btn-whatsapp-inquire w-100 py-2.5 small">
+                          <i class="bi bi-whatsapp"></i> Inquire Now
                         </a>
                       </div>
                     </div>
@@ -414,17 +420,66 @@
 
     document.getElementById("previewPrevBtn").addEventListener("click", () => stepPreviewModal(-1));
     document.getElementById("previewNextBtn").addEventListener("click", () => stepPreviewModal(1));
+    document.getElementById("previewDescToggle").addEventListener("click", () => {
+      document.getElementById("previewModalDesc").classList.toggle("is-collapsed");
+      updatePreviewDescToggle();
+    });
+    // Measure overflow once the modal is actually visible
+    document.getElementById("marianPreviewModal").addEventListener("shown.bs.modal", updatePreviewDescToggle);
+  }
+
+  const PREVIEW_HELP_HTML = {
+    product: `
+      <div class="fw-bold text-dark mb-1">Need Help Selecting the Right Product?</div>
+      <p class="text-muted mb-2">For technical assistance, product selection, or compatibility guidance, our technical team will assist you in identifying the right product based on your application and system specifications.</p>
+      <p class="text-muted mb-2">Our technical expertise is just an inquiry away.</p>
+      <p class="fw-semibold text-dark mb-0">Kindly submit your inquiry.</p>`,
+    installation: `
+      <div class="fw-bold text-dark mb-1">Are you in need of assistance with your gas system installation?</div>
+      <p class="text-muted mb-2">Whether you require technical support, product selection, or installation guidance, our technical team is prepared to assist you at every stage of the process. We provide precise technical guidance and tailored solutions designed to meet your specific requirements and site conditions.</p>
+      <p class="fw-semibold text-dark mb-0">Our technical expertise is readily available to address your needs. Please submit your inquiry for further assistance.</p>`
+  };
+
+  function updatePreviewDescToggle() {
+    const descEl = document.getElementById("previewModalDesc");
+    const toggle = document.getElementById("previewDescToggle");
+    if (!descEl || !toggle) return;
+    if (!descEl.classList.contains("is-collapsed")) {
+      toggle.style.display = "";
+      toggle.textContent = "Show less";
+      return;
+    }
+    const overflowing = descEl.scrollHeight > descEl.clientHeight + 1;
+    toggle.style.display = overflowing ? "" : "none";
+    toggle.textContent = "Read more";
   }
 
   function populatePreviewModal(item) {
+    const kind = item.kind === "installation" ? "installation" : "product";
+    document.getElementById("previewHelpBlock").innerHTML = PREVIEW_HELP_HTML[kind];
     document.getElementById("previewModalTitle").textContent = item.title;
     document.getElementById("previewModalTag").textContent = item.tag || "Marian Gas";
-    document.getElementById("previewModalSubtag").textContent = item.subtag || "Industrial & Commercial Grade";
     const imgEl = document.getElementById("previewModalImg");
     imgEl.src = safeUrl(item.image);
     imgEl.alt = item.title;
-    document.getElementById("previewModalDesc").textContent =
-      item.desc || "Supplied and supported by Marian Gas Parts & Solutions with 25+ years of industrial gas engineering expertise and complete technical guidance.";
+    // Description sits in the red line under the title; long text collapses behind "Read more"
+    const descText = item.desc || item.subtag || "";
+    const descEl = document.getElementById("previewModalDesc");
+    descEl.textContent = descText;
+    descEl.classList.add("is-collapsed");
+    document.getElementById("previewModalDescWrap").style.display = descText ? "" : "none";
+    requestAnimationFrame(updatePreviewDescToggle);
+
+    const waLines = [
+      `Hello ${DATA.company.name},`,
+      "",
+      `I would like to inquire about this ${kind}:`,
+      `*${item.title}*`
+    ];
+    if (item.desc) waLines.push(item.desc);
+    waLines.push("", kind === "installation" ? "Please share more details." : "Please share price and availability.");
+    document.getElementById("previewWhatsappBtn").href =
+      `https://wa.me/${DATA.company.whatsappNumber}?text=${encodeURIComponent(waLines.join("\n"))}`;
 
     const counterEl = document.getElementById("previewModalCounter");
     const prevBtn = document.getElementById("previewPrevBtn");
@@ -455,18 +510,20 @@
 
     if (prodMatchIdx >= 0) {
       modalItemsList = DATA.products.map((p) => ({
+        kind: "product",
         title: p.name,
         tag: p.category,
-        subtag: p.tag || "Industrial Gas Component",
+        subtag: "",
         image: p.image,
-        desc: "Precision-engineered component supplied by Marian Gas Parts & Solutions with full technical sizing and pipeline compatibility support."
+        desc: p.desc || ""
       }));
       modalCurrentIndex = prodMatchIdx;
     } else if (instMatchIdx >= 0) {
       modalItemsList = DATA.installations.map((i) => ({
+        kind: "installation",
         title: i.title,
         tag: i.sector,
-        subtag: i.location,
+        subtag: "",
         image: i.image,
         desc: i.description
       }));
@@ -964,7 +1021,10 @@
                         </video>
                       </div>
                       <div class="marian-video-meta">
-                        <div class="fw-bold text-dark small lh-sm">${vid.title}</div>
+                        <div>
+                          <div class="fw-bold text-dark small lh-sm">${vid.title}</div>
+                          ${vid.desc ? `<div class="small text-muted mt-1" style="line-height: 1.5;">${escapeHtml(vid.desc)}</div>` : ""}
+                        </div>
                         <span class="badge bg-light text-secondary border flex-shrink-0">${vid.tag}</span>
                       </div>
                     </div>

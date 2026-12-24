@@ -1674,3 +1674,68 @@ body {
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(200, 30, 30, 0.25);
 }
+
+/* Product card description preview + Read more */
+.card-desc-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.card-read-more {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 0.2rem;
+  color: var(--brand-red);
+  font-weight: 600;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.card-read-more:hover {
+  text-decoration: underline;
+}
+
+/* WhatsApp inquiry button in product pop-up */
+.btn-whatsapp-inquire {
+  background-color: #25d366;
+  color: #ffffff;
+  font-weight: 600;
+  border: 1.5px solid #25d366;
+  border-radius: 0.5rem;
+  transition: all 0.22s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-whatsapp-inquire:hover {
+  background-color: #1ebe5a;
+  border-color: #1ebe5a;
+  color: #ffffff;
+}
+
+/* Description shown as the red line under the title (cards + pop-up) */
+.card-red-desc,
+.preview-red-desc {
+  color: var(--brand-red);
+  font-weight: 600;
+}
+
+.preview-red-desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.preview-red-desc.is-collapsed {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

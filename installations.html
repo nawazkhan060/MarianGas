@@ -116,8 +116,8 @@
       document.getElementById("instFeaturedSlider").innerHTML = DATA.installations.slice(0, 9)
         .map((inst) => `
           <div class="inst-slider-item">
-            <div class="inst-photo-card" onclick="openMarianPreview({title: '${inst.title.replace(/'/g, "\\'")}', tag: '${inst.sector.replace(/'/g, "\\'")}', image: '${inst.image}', desc: '${inst.description.replace(/'/g, "\\'")}', subtag: '${inst.location.replace(/'/g, "\\'")}'})">
-              <img src="${safe(inst.image)}" alt="${inst.title}" loading="lazy" decoding="async">
+            <div class="inst-photo-card" onclick="openMarianPreview({image: '${inst.image}'})">
+              <img src="${safe(inst.image)}" alt="${window.marianEsc(inst.title)}" loading="lazy" decoding="async">
               <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> View</span></div>
             </div>
           </div>
@@ -152,8 +152,8 @@
         document.getElementById("installationsGrid").innerHTML = list
           .map((inst) => `
             <div class="col-md-6 col-lg-4">
-              <div class="inst-photo-card" onclick="openMarianPreview({title: '${inst.title.replace(/'/g, "\\'")}', tag: '${inst.sector.replace(/'/g, "\\'")}', image: '${inst.image}', desc: '${inst.description.replace(/'/g, "\\'")}', subtag: '${inst.location.replace(/'/g, "\\'")}'})">
-                <img src="${safe(inst.image)}" alt="${inst.title}" loading="lazy" decoding="async">
+              <div class="inst-photo-card" onclick="openMarianPreview({image: '${inst.image}'})">
+                <img src="${safe(inst.image)}" alt="${window.marianEsc(inst.title)}" loading="lazy" decoding="async">
                 <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> View</span></div>
               </div>
             </div>

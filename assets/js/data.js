@@ -102,31 +102,35 @@ window.MARIAN_DATA = {
   products: [
     // Vaporizers & Manifolds
     {
-      name: "Dry Type LPG Vaporizer (50 kg/hr)",
+      name: "LPG Vaporizer (Dry Type)",
       category: "Vaporizers & Manifolds",
       image: "products/WhatsApp Image 2026-12-12 at 9.44.37 AM.jpeg",
       tag: "Quick Start • No Water",
+      desc: "Runs without water with quick start, fully automatic with premium safety features. Available in capacity 30 kg/hr and 50 kg/hr.",
       featured: true
     },
     {
-      name: "Vapo Right WBCV Compact Water-Bath Vaporizer",
+      name: "LPG Vaporizer (Compact) Hot Water Bath Type",
       category: "Vaporizers & Manifolds",
       image: "products/vaporizer.jpeg",
       tag: "Compact Water-Bath Type",
+      desc: "With auto water level control and premium safety features. Available in 30 kg/hr, 50 kg/hr, 100 kg/hr and 150 kg/hr.",
       featured: true
     },
     {
-      name: "SS Industrial Gas Manifold Header",
+      name: "Industrial Gas Manifold 200 Bar WP (SS304)",
       category: "Vaporizers & Manifolds",
       image: "products/IMG20250602162209.jpg",
       tag: "Multi-Point SS Header",
+      desc: "For N2, O2, Argon etc. (SS 304) with NRV and NCV at each inlet, with piston operated high flow SS 304 PRV 5–70 bar.",
       featured: true
     },
     {
-      name: "First Stage High Pressure Gas Train",
+      name: "First Stage Gas Train",
       category: "Vaporizers & Manifolds",
       image: "installations/First Stage High Pressure Gas Train.jpeg",
       tag: "Primary Regulation & Metering Skid",
+      desc: "Pressure regulation: 0–4 bar, F/R: 150 kg/hr with Filter – SSOV – PRV – Flow Meter – SRV – FBA and Isolation Valve. Suitable for LPG and Natural Gas.",
       featured: true
     },
     {
@@ -134,100 +138,109 @@ window.MARIAN_DATA = {
       category: "Vaporizers & Manifolds",
       image: "products/Low Pressure Gas Train.jpeg",
       tag: "Strainer, Dual Regulators & Safety Shut-Off",
+      desc: "With Filter, SSOV 500 mbar, PRV 30–300 mbar, F/R: 80 Nm³/hr with SRV, FBA. Suitable for LPG, Natural Gas and Nitrogen.",
       featured: true
     },
     {
       name: "Second Stage Low Pressure Gas Train (Auto Control with Burner)",
       category: "Vaporizers & Manifolds",
       image: "products/Second Stage Low Pressure Gas Train Auto Control with Burner.JPG",
-      tag: "Automated Burner Control Skid"
+      tag: "Automated Burner Control Skid",
+      desc: "With Filter, SSOV, PRV 30–150 mbar, with high pressure and low pressure switch, slow opening & fast closing solenoid valve, automatic back pressure relief with control panel synchronised with burner (MADAS)."
     },
     {
-      name: "Auto Change Over for VOT Manifold with Bypass",
+      name: "VOT Manifold Header with Auto Change Over",
       category: "Vaporizers & Manifolds",
       image: "products/Auto Change Over for VOT Manifold with ByPass.jpeg",
-      tag: "Automated Dual-Bank Switchover"
+      tag: "Automated Dual-Bank Switchover",
+      desc: "With complete fittings like SC Adapter, Pigtails, NRV, Y-Type Filter, Isolation Valve, PRV and Pressure Gauges, Flame Proof Solenoid Valve etc., with distinctive features like differential pressure auto change over with indication and manual bypass."
     },
     // Regulators
     {
-      name: "High Pressure Regulator",
+      name: "First Stage Pressure Regulator",
       category: "Regulators",
       image: "products/High Pressure Regulator.jpeg",
       tag: "Heavy-Duty Regulation",
+      desc: "I.P: 17 bar, D.P: 0–4 bar, F/R: up to 100 Nm³/hr for 25NB and 250 Nm³/hr for 40NB. Suitable for LPG & Natural Gas. Available in Screwed End (BSP) and Flanged End (ASA CL:150).",
       featured: true
     },
     {
-      name: "High Pressure Regulator (Compact)",
+      name: "Pressure Regulator (Adjustable 0–2 Bar)",
       category: "Regulators",
       image: "products/High Pressure Regulator.JPG",
-      tag: "Manifold Primary Stage"
+      tag: "Manifold Primary Stage",
+      desc: "Direct cylinder mount, 3/8 BSP(M) outlet connection. Suitable for S.C. valves 25.6 mm and 22 mm."
     },
     {
-      name: "High Flow LP Regulator",
+      name: "Second Stage Low Pressure Regulator",
       category: "Regulators",
       image: "products/High flow lp regulator.JPG",
-      tag: "High Capacity"
+      tag: "High Capacity",
+      desc: "I.P: 1–5 Kg/Cm², D.P: 30–150 mbar, F/R: 60 Nm³/hr up to 150 Nm³/hr depending upon size, ranging from 40NB up to 50NB. Available in Screwed End (BSP) and Flanged End (ASA CL:150)."
     },
     {
-      name: "Low Pressure Regulator",
+      name: "Low Pressure LPG/Natural Gas Regulator",
       category: "Regulators",
       image: "products/Low Pressure Regulator.jpeg",
       tag: "Second Stage Control",
+      desc: "I.P: 1–17 bar, F/R: 30 m³/hr. Size: 3/4\" BSP(F) and 1\" BSP(F) outlet.",
       featured: true
     },
     {
-      name: "Low Pressure Line Regulator",
+      name: "Low Pressure Online Regulator (Adjustable)",
       category: "Regulators",
       image: "products/Low pressure Line regulator.JPG",
-      tag: "Appliance & Burner Line"
+      tag: "Appliance & Burner Line",
+      desc: "FECV (Left Hand) inlet and 3/8 BSP CU outlet."
     },
     {
-      name: "Line Regulator",
+      name: "Low Pressure Online Adjustable Regulator",
       category: "Regulators",
       image: "products/Line regulator.JPG",
-      tag: "Pipeline Distribution"
+      tag: "Pipeline Distribution",
+      desc: "3/8 BSP(F) inlet and 3/8 BSP CU outlet."
     },
     {
-      name: "Second Stage Regulator",
+      name: "Second Stage Preset LPG Regulator",
       category: "Regulators",
       image: "products/Second stage regulator.JPG",
-      tag: "Precision Pressure Drop"
+      tag: "Precision Pressure Drop",
+      desc: "D.P: 0.5 PSI & F/R: 10 kg/hr; D.P: 5 PSI & F/R: 27 kg/hr; D.P: 10 PSI / 15 PSI & F/R: 30 kg/hr."
     },
     {
-      name: "Adjustable Regulator",
+      name: "Adjustable LPG Regulator",
       category: "Regulators",
       image: "products/Adjustable Regulator.JPG",
-      tag: "Variable Output"
+      tag: "Variable Output",
+      desc: "Range: 0–2 Kg/Cm², F/R: 22 kg/hr. Inlet: FECV (Left Hand), Outlet: 3/8 BSP(F)."
     },
     {
-      name: "UPSO Regulator (Under Pressure Shut-Off)",
+      name: "Low Pressure LPG/NG Regulator",
       category: "Regulators",
       image: "products/UPSO Regulator.JPG",
       tag: "Auto Safety Cut-Off",
+      desc: "11 Ins WC, Under Pressure Shut Off Valve (UPSO).",
       featured: true
     },
     {
-      name: "Gas Filter Regulator",
-      category: "Regulators",
-      image: "products/gas filter regulator.jpeg",
-      tag: "Integrated Filtration"
-    },
-    {
-      name: "Special Purpose Regulator",
+      name: "First Stage Adjustable Pressure Regulator",
       category: "Regulators",
       image: "products/Regulator (2).jpeg",
-      tag: "Custom Pressure Spec"
+      tag: "Custom Pressure Spec",
+      desc: "Inlet Pressure: 1–17 Kg/Cm², Outlet Pressure: 0.5–4 Kg/Cm², F/R: 250 Nm³/hr. Available Size: 40NB, Screwed End & Flanged End."
     },
     {
-      name: "Industrial Gas Regulator second Stage",
+      name: "Industrial Gas Regulator – Second Stage",
       category: "Regulators",
-      image: "products/Industrial Gas Regulator second Stage.jpeg"
+      image: "products/Industrial Gas Regulator second Stage.jpeg",
+      desc: "I.P: 35 bar, D.P: 0.5–15 bar, F/R: 500 LPM."
     },
     {
-      name: "Adjustable Regulators (Brass Body)",
+      name: "Adjustable Pressure Regulator 0–2 Bar (Brass Body)",
       category: "Regulators",
       image: "products/Adjustable Regulators (Brass Body).jpeg",
-      tag: "Heavy-Duty Brass"
+      tag: "Heavy-Duty Brass",
+      desc: "I.P: 0.5–17 bar, D.P: 0.2–2 bar, F/R: 25 Nm³/hr. Inlet: ½\" BSP(F) or LH 21.8 x 14 TPI, Outlet: ¼ BSP(F). Suitable for LPG / NG / Air / Nitrogen / Argon."
     },
     {
       name: "Industrial Gas Regulators for Oxygen & Nitrogen",
@@ -237,10 +250,11 @@ window.MARIAN_DATA = {
     },
     // Valves
     {
-      name: "Actuator Valve",
+      name: "Pneumatic Rotary Actuator Valve (Rack & Pinion)",
       category: "Valves",
       image: "products/actuator walve.jpg",
       tag: "Automated Shut-Off",
+      desc: "SS304 body, PTFE seat, SS ball. For air and gas application. End connection: F/E.",
       featured: true
     },
     {
@@ -248,6 +262,7 @@ window.MARIAN_DATA = {
       category: "Valves",
       image: "products/solonoid walve.jpeg",
       tag: "Gas Train Interlock",
+      desc: "230V, Size: 25NB.",
       featured: true
     },
     {
@@ -257,66 +272,69 @@ window.MARIAN_DATA = {
       tag: "DN25 • 6 Bar • Made in Italy"
     },
     {
-      name: "Class 800 CS Valve",
+      name: "Ball Valve Class 800 (A105)",
       category: "Valves",
       image: "products/Class 800 CS valve.jpg",
-      tag: "High-Pressure Carbon Steel"
+      tag: "High-Pressure Carbon Steel",
+      desc: "Sizes: 1/2\" to 2\", Screwed End (BSP) and Socket Weld. Suitable for non-corrosive Gas/Air."
     },
     {
-      name: "SS Ball Valve",
+      name: "SS Ball Valve (2PC Design)",
       category: "Valves",
       image: "products/SS Ball walve.jpg",
-      tag: "Stainless Steel 304/316"
+      tag: "Stainless Steel 304/316",
+      desc: "SS304 body, Size: ¼\" BSP to 2\" BSP, W.P: up to 20 kg/cm², Working Temperature: -20°C to +60°C. Media: Gas/Air."
     },
     {
-      name: "Gas Ball Valve",
+      name: "Gas Ball Valve (2PC Brass Body)",
       category: "Valves",
       image: "products/gas ball walve.jpeg",
-      tag: "Yellow Handle Isolation"
+      tag: "Yellow Handle Isolation",
+      desc: "Nickel coated, sand blasted, conforming to EN331. Size: ¼\" BSP to 2\" BSP, W.P: up to 20 kg/cm², Working Temperature: -20°C to +60°C. Media: Gas/Air."
     },
     {
-      name: "Butterfly Ball Valve with Nozzle",
+      name: "Ball Valve with Hose Nozzle (1PC Brass Body)",
       category: "Valves",
       image: "products/ball walve.JPG",
-      tag: "Quarter-Turn Isolation"
+      tag: "Quarter-Turn Isolation",
+      desc: "Nickel coated, sand blasted, conforming to EN331. Inlet Size: ¼\" BSP to ½\" BSP, Outlet: 5/16\" (8 mm) nozzle for hose connection. W.P: up to 20 kg/cm², Working Temperature: -20°C to +60°C. Media: Gas/Air."
     },
     {
-      name: "Ball Valve (Male x Female)",
+      name: "Ball Valve Male x Female (2PC Brass Body)",
       category: "Valves",
       image: "products/ball walve Male x Female.JPG",
-      tag: "Compact Inline Valve"
+      tag: "Compact Inline Valve",
+      desc: "Nickel coated, sand blasted, conforming to EN331. Size: 1/2 BSP (Male x Female), W.P: up to 20 kg/cm², Working Temperature: -20°C to +60°C. Media: Gas/Air."
     },
     {
-      name: "Globe Valve",
+      name: "Globe Valve for Flow Control",
       category: "Valves",
-      image: "products/Globe valve.jpeg"
+      image: "products/Globe valve.jpeg",
+      desc: "1PC design SS304 body with union bonnet type, SS304 stem & poppet with PTFE seat. Size: 1/2\" BSP to 2\" BSP, W.P: up to 20 kg/cm², Working Temperature: -20°C to +60°C. Media: Gas/Air/Oil."
     },
     {
-      name: "SS Ball Valves",
+      name: "SS Ball Valves ¼\" & ⅜\" (2PC Design)",
       category: "Valves",
-      image: "products/SS Ball Valves.jpeg"
+      image: "products/SS Ball Valves.jpeg",
+      desc: "SS304 body, Size: ¼\" & ⅜\" BSP, W.P: up to 20 kg/cm², Working Temperature: -20°C to +60°C. Media: Gas/Air."
     },
     {
-      name: "Flanged End Ball Valve",
+      name: "Flanged End Ball Valve (WCB)",
       category: "Valves",
-      image: "products/Flanged End Ball Valve.jpeg"
+      image: "products/Flanged End Ball Valve.jpeg",
+      desc: "MOC: WCB, Flanged End (ASA CL:150 / CL:300), 2PC design, lever operated. Application: LPG LOT manifold outlet / Air / Nitrogen."
     },
     {
-      name: "Flow Control Valve (NCV)",
+      name: "Flow Control Valve / Needle Control Valve",
       category: "Valves",
-      image: "products/Flow Control-Needle Control Valves.jpeg"
+      image: "products/Flow Control-Needle Control Valves.jpeg",
+      desc: "Different types and sizes. Application: Gas."
     },
     {
-      name: "LOT Ball Valve",
+      name: "LOT Ball Valve (2PC SS304 Body)",
       category: "Valves",
-      image: "products/LOT Ball Valve.jpeg"
-    },
-    {
-      name: "Ratio Valve",
-      category: "Valves",
-      image: "products/Ratio Walve.jpg",
-      tag: "Combustion Tuning",
-      featured: true
+      image: "products/LOT Ball Valve.jpeg",
+      desc: "Size: ½\" & 1\" BSP, W.P: up to 20 kg/cm², Working Temperature: -20°C to +60°C. Media: Gas/Air. Recommended for LPG LOT manifold system of 47.5 kg & 425 kg LPG bottles."
     },
     {
       name: "Oxygen Cylinder Valve",
@@ -337,27 +355,31 @@ window.MARIAN_DATA = {
       tag: "Flanged Pipeline Check"
     },
     {
-      name: "LOT NRV",
+      name: "NRV for LPG LOT Manifold",
       category: "Valves",
       image: "products/lot nrv.jpeg",
-      tag: "Backflow Prevention"
+      tag: "Backflow Prevention",
+      desc: "MOC: Brass, Size (BSP): Inlet 1/2 F x Outlet 1/2 M."
     },
     {
-      name: "LOT NRV 0.5 Inch",
+      name: "NRV for LPG LOT Manifold (Cylindrical Type)",
       category: "Valves",
       image: "products/LOT NRV 0.5 Inch.JPG",
-      tag: "Brass Backflow Check Valve"
+      tag: "Brass Backflow Check Valve",
+      desc: "MOC: Brass, Size: Inlet/Outlet 1/2 BSP(F)."
     },
     {
-      name: "VOT NRV",
+      name: "NRV for LPG VOT Manifold",
       category: "Valves",
       image: "products/VOTNRV.JPG",
-      tag: "Backflow Prevention"
+      tag: "Backflow Prevention",
+      desc: "MOC: Brass, Inlet/Outlet: Left Hand."
     },
     {
-      name: "LOT NRV 3/4 Inch for Jumbo/Sumo/Hippo Cylinders",
+      name: "NRV for LPG LOT 425 kg Cylinder Manifold",
       category: "Valves",
-      image: "products/LOT NRV for Jumbo-Sumo-Hippo Cylinders.jpeg"
+      image: "products/LOT NRV for Jumbo-Sumo-Hippo Cylinders.jpeg",
+      desc: "Cylindrical type, MOC: Brass, Size: Inlet/Outlet 3/4 BSP(F)."
     },
     // Flow Meters & Gauges
     {
@@ -386,87 +408,114 @@ window.MARIAN_DATA = {
       tag: "Electronic Volume Corrector"
     },
     {
-      name: "Industrial Pressure Gauge",
+      name: "Apator Metrix G4 Gas Meter",
       category: "Flow Meters & Gauges",
-      image: "products/pressure Gauge.JPG",
-      tag: "Glycerin Filled / Dry"
+      image: "products/MATRIX ADAPTER.jpeg",
+      desc: "Available with inlet/outlet connectors."
     },
     {
-      name: "Pressure Gauges (SS & MS Body)",
+      name: "Pressure Gauges 65mm Dial (MS Body)",
+      category: "Flow Meters & Gauges",
+      image: "products/pressure Gauge.JPG",
+      tag: "Glycerin Filled / Dry",
+      desc: "Size: 1/4 BSP, back & bottom inlet. Range (kg/cm²): 0–4 / 0–7 / 0–10 / 0–16 / 0–21 / 0–300."
+    },
+    {
+      name: "Pressure Gauges 100mm Dial (SS/MS Body)",
       category: "Flow Meters & Gauges",
       image: "products/Pressure gauges.jpeg",
-      tag: "Glycerine & Non-Glycerine Range"
+      tag: "Glycerine & Non-Glycerine Range",
+      desc: "Size: 3/8 BSP(M) bottom inlet. Range (kg/cm²): 0–4 / 0–16 / 0–21 / 0–300 and Range: 0–500 mbar or 5000 mm of WC. Available in glycerine and non-glycerine filled options."
     },
     // Hoses & Pigtails
     {
-      name: "LOT Pigtail for Jumbo/Sumo/Hippo Cylinders",
+      name: "Industrial Gas Manifold Pigtail",
       category: "Hoses & Pigtails",
-      image: "products/LOT Pigtail for Jumbo-Sumo-Hippo Cylinders.jpeg"
+      image: "products/industrial pigtail.jpeg",
+      tag: "WP 200 Bar • SS304 Braided",
+      desc: "WP: 200 Bar, Antistatic, Heat Resistant, SS304 Braided, Length: 1 mtr. For Oxygen / Nitrogen / Argon."
+    },
+    {
+      name: "LOT Manifold Pigtails",
+      category: "Hoses & Pigtails",
+      image: "products/LOT Pigtail for Jumbo-Sumo-Hippo Cylinders.jpeg",
+      desc: "For 47.5 kg & 425 kg LPG cylinder manifold installations. MOC: NBR mix hose, WP: 100 bar+. Sizes available (BSP), end connection hydraulic crimped: 1/2M x 3/8M, 1/2M x 1/2M, 3/4M x 3/4M. Available length: 1 mtr and 2 mtr."
     },
     {
       name: "VOT Manifold Cylinder Flexible Pigtails",
       category: "Hoses & Pigtails",
-      image: "products/VOT Manifold Cylinder Flexible Pigtails.jpeg"
+      image: "products/VOT Manifold Cylinder Flexible Pigtails.jpeg",
+      desc: "Premium quality NBR mix hose. W.P: 10 kg/cm², End Connection: FECV (Brass), hydraulic crimping. Available length: 2 ft / 2.5 ft / 3 ft."
     },
     {
-      name: "Burner Flexible Pigtail",
+      name: "Burner Flexible Pigtails",
       category: "Hoses & Pigtails",
-      image: "products/Burner Flexible Pigtail.jpeg"
+      image: "products/Burner Flexible Pigtail.jpeg",
+      desc: "Premium quality NBR mix hose. W.P: 10 kg/cm², End Connection: 3/8 BSP(F) (Brass), hydraulic crimping. Available length: 4 ft / 5 ft / 6 ft. Also available with SS304 braiding for special applications on order."
     },
     // Adapters & Couplings
     {
-      name: "QRC for 425 kg Jumbo Cylinder",
+      name: "QRC for 425 kg LPG Cylinder",
       category: "Adapters & Couplings",
       image: "products/QRC for 425kg cyld.jpeg",
       tag: "Bulk LOT Coupling",
+      desc: "For 425 kg LPG cylinder manifold installation. MOC: Brass.",
       featured: true
     },
     {
-      name: "LOT Adapter",
+      name: "LOT Adaptor (Heavy Duty)",
       category: "Adapters & Couplings",
       image: "products/lot adapter.jpeg",
       tag: "47.5 kg Cylinder Coupling",
+      desc: "For 47.5 kg LPG cylinder manifold installation. MOC: Brass, heavy duty design. Size: ACME x 3/8 BSP(F) / 1/2 BSP(F).",
       featured: true
     },
     {
-      name: "LOT Adapter (Brass)",
+      name: "LOT Adaptor (Regular Type)",
       category: "Adapters & Couplings",
       image: "products/LOT adapter (2).jpeg",
-      tag: "Brass Precision Coupling"
+      tag: "Brass Precision Coupling",
+      desc: "For 47.5 kg LPG cylinder manifold installation. MOC: Brass (regular type, medium). Size: ACME x 3/8 BSP(F) / 1/2 BSP(F)."
     },
     {
-      name: "SC Adapter (Self-Closing)",
+      name: "VOT Type SC Adaptor (Self-Closing)",
       category: "Adapters & Couplings",
       image: "products/SC Adaptor.JPG",
-      tag: "VOT Cylinder Connection"
+      tag: "VOT Cylinder Connection",
+      desc: "Size: 3/8 (M) outlet."
     },
     {
-      name: "Vertical SC Adapter",
+      name: "VOT Type SC Adaptor with Vertical Outlet",
       category: "Adapters & Couplings",
       image: "products/Vertical Sc adaptor.JPG",
-      tag: "Space-Saving Header"
+      tag: "Space-Saving Header",
+      desc: "Sizes: 3/8 BSP(M) & Left Hand (M). Inlet size: 25.6 mm. (Supplied on special order, minimum order quantity criteria applicable for this product.)"
     },
     {
-      name: "SC Adaptor",
+      name: "VOT Type SC Adaptor",
       category: "Adapters & Couplings",
-      image: "products/SC Adaptor.jpeg"
+      image: "products/SC Adaptor.jpeg",
+      desc: "Sizes available: 3/8 BSP(M) & Left Hand (M). Inlet size: 25.6 mm & 22 mm (medium range)."
     },
     {
-      name: "SC Adaptor (Unreduced Pressure)",
+      name: "VOT Type SC Adaptor (Heavy Duty)",
       category: "Adapters & Couplings",
       image: "products/SC Adaptor,,,.jpeg",
-      tag: "Brass Thread • Unitech"
+      tag: "Brass Thread • Unitech",
+      desc: "Sizes available: Left Hand (M). Inlet size: 25.6 mm (heavy duty)."
     },
     {
-      name: "Oxygen Bullnose (SS) With Brass CP Nut",
+      name: "Industrial Gas Manifold Bullnose (SS304) with CP Brass Nut",
       category: "Adapters & Couplings",
-      image: "products/Oxygen Bullnose with Nut.jpeg"
+      image: "products/Oxygen Bullnose with Nut.jpeg",
+      desc: "For Oxygen / Nitrogen / Argon gas."
     },
     {
-      name: "Oxygen Bullnose with Nut (Brass)",
+      name: "Industrial Gas Manifold Bullnose & Nut (Forged Brass)",
       category: "Adapters & Couplings",
       image: "products/Oxygen Bullnose with Nut (Brass).JPG",
-      tag: "Brass O₂ Cylinder Coupling"
+      tag: "Brass O₂ Cylinder Coupling",
+      desc: "For Oxygen / Nitrogen / Argon gas."
     },
     // Pipe Fittings & Unions
     {
@@ -556,28 +605,32 @@ window.MARIAN_DATA = {
       featured: true
     },
     {
-      name: "Safety Relief Valve (SRV)",
+      name: "Pop Action Safety Relief Valve (SRV)",
       category: "Filters, Strainers & Safety",
       image: "products/srv.JPG",
       tag: "Over-Pressure Protection",
+      desc: "For LOT / VOT manifold. MOC: Brass, relief pressure preset at 235 PSI. Inlet sizes: 3/8 BSP(M) & 1/2 BSP(M). Also available in enclosed discharge, inlet size 1/2 BSP(M) x outlet size 1/2 BSP(M).",
       featured: true
     },
     {
-      name: "LPG Filter",
+      name: "Gas Filter (WCB)",
       category: "Filters, Strainers & Safety",
-      image: "products/LPG Filter.jpeg"
+      image: "products/LPG Filter.jpeg",
+      desc: "MOC: WCB. Size: 1\", 1.5\", 2\" BSP(F) and Flanged End, W.P: 20 kg/cm², F/R: 200 / 300 / 500 Nm³/hr. Application: LPG / NG / Air / N2."
     },
     {
-      name: "Flanged End Y Type Strainer",
+      name: "Y-Type Strainer for LPG LOT Manifold",
       category: "Filters, Strainers & Safety",
-      image: "products/Flanged End Y Type Strainer.jpeg"
+      image: "products/Flanged End Y Type Strainer.jpeg",
+      desc: "MOC: WCB (IC), W.P: 20 kg/cm². Other applications: Natural Gas / Air and N2."
     },
     // Burners
     {
-      name: "Monoblock Gas Burner",
+      name: "Industrial Gas Burner (Monoblock Type)",
       category: "Burners",
       image: "products/mono Blog burner.jpg",
       tag: "Automated Industrial Burner",
+      desc: "Export quality with CE rating, made in India. Range: 20 kW to 1110+ kW. Media: LPG/NG.",
       featured: true
     },
     {
@@ -585,55 +638,64 @@ window.MARIAN_DATA = {
       category: "Burners",
       image: "products/High velocity burner.JPG",
       tag: "Furnaces & Kilns",
+      desc: "Works with blower and compressed air, W.P up to 30 PSI, with heat output varying depending upon set inlet pressure. Suitable for brazing, pre-heating and glass working. Applicable gas: LPG / Propane / NG.",
       featured: true
     },
     {
-      name: "Commercial Gas Burner",
+      name: "Commercial LPG Burner (G-Series)",
       category: "Burners",
       image: "products/G10 Burner.JPG",
-      tag: "High Thermal Output"
+      tag: "High Thermal Output",
+      desc: "Models: G-9, G-10, G-11 and G-12. LPG consumption range: 1.2 kg/hr to 3.6 kg/hr depending upon selected burner model and inlet pressure. Application: Bulk frying."
     },
     {
-      name: "RV Burner",
+      name: "Ribbon Burners (RV Burners)",
       category: "Burners",
       image: "products/RV burner.JPG",
-      tag: "Process Heating"
+      tag: "Process Heating",
+      desc: "Types: \"V\" shape and \"L\" shape, length varying from 300 mm to 1200 mm, up to 2100 mm. Gas entry options: side and bottom inlets. Standard inlet W.P: 4.5 PSI (0.3 kg/cm²), gas consumption: 1.58 kg/hr to 2.28 kg/hr depending upon burner length and applied inlet pressure. Application: Hotels & restaurants, dosa, omelettes, chapati, drying ovens, bain maries and other industrial applications."
     },
     {
-      name: "Rota Beam Burner",
+      name: "Rota Beam Burners",
       category: "Burners",
       image: "products/Rota beam Burner.jpeg",
-      tag: "Heavy Industrial Duty"
+      tag: "Heavy Industrial Duty",
+      desc: "MOC: Heavy duty cast iron. Application: For slow and constant heating over long periods like gas fired tandoor, dum biryani etc. Burners available in 1, 2 and 3 rings with individual control. Gas consumption varying from 0.82 to 3.82 kg/hr depending upon number of rings, at rated operating pressure of 5 PSI. Gas consumption will increase with the increase in inlet pressure."
     },
     {
-      name: "High Pressure Burner (S / ST Series)",
+      name: "Industrial Burners (S & ST Types)",
       category: "Burners",
       image: "products/High pressure burner.JPG",
-      tag: "S / ST Series Burners"
+      tag: "S / ST Series Burners",
+      desc: "S-Type (without head) produces a low velocity long thin flame, suitable for heating dies, moulds, plates, castings and large fabricated components.\nST-Type (with head) produces short turbulent oxidizing flames, suitable for weld preheating where hydrogen cracking is to be avoided, as a space heater, and as an immersion heater where secondary air is low.\nAvailable in models: S/ST 20 to 160. LPG consumption 1.75 kg/hr up to 7 kg/hr at inlet pressure of 1.5 kg/cm², depending upon the burner model. Consumption of fuel will increase with the increase in inlet gas pressure."
     },
     {
-      name: "Commercial LPG Burners",
+      name: "Commercial LPG/NG Burners",
       category: "Burners",
       image: "products/Commercial LPG burners.jpeg",
-      tag: "Hotel & Canteen Kitchens"
+      tag: "Hotel & Canteen Kitchens",
+      desc: "At a glance, from left: RV Burner, Sunbeam Canteen Burner, G-Series Burner and T-Series Burner."
     },
     {
-      name: "Heating Torch Burner",
+      name: "Cyclone Torch Burners",
       category: "Burners",
       image: "products/Torch Burner.JPG",
-      tag: "Pre-Heating & Brazing"
+      tag: "Pre-Heating & Brazing",
+      desc: "Suitable for brazing, ampoule sealing in pharmaceutical labs, weld preheating, annealing, hardening, tempering and pipe bending.\nBurner head available from Size No. 1 pin-point head for fine flame to Size No. 7 standard head with brush type flame, with handle and gas control valve. Recommended pressure: max 2 kg/cm²."
     },
     {
-      name: "T35 LPG Commercial Burner",
+      name: "Torch Burners (T-Series)",
       category: "Burners",
       image: "products/Torch Burner (2).JPG",
-      tag: "Commercial Kitchen & Process"
+      tag: "Commercial Kitchen & Process",
+      desc: "Available Models: T22, T35, T50 & T78. Applications: Bulk cooking and frying. Gas Consumption: T22 – 1.00 to 1.25 kg/hr; T35 – 1.58 to 1.97 kg/hr; T50 – 2.24 to 2.50 kg/hr; T78 – 3.56 to 4.20 kg/hr, at a standard inlet pressure of 4.5 PSI. Gas consumption can be varied by approximately ±25% by adjusting the inlet pressure, with a corresponding variation in heat output.\nNote: By replacing the standard T-Series Torch Burner Head with an M-Series (Marguerite) Burner Head, the same burner assembly can be adapted for Dairy, Pharmaceutical and Commercial Heating applications requiring a blue, sunflower-shaped flame for uniform heating of homogeneous products."
     },
     {
-      name: "Infrared Burners (VAPA)",
+      name: "Infrared Radiant Burners",
       category: "Burners",
       image: "products/Infrared Burners (VAPA).jpeg",
-      tag: "Ceramic & SS Mesh • 100–1500 mbar LPG"
+      tag: "Ceramic & SS Mesh • 100–1500 mbar LPG",
+      desc: "Applications: Brooding, Curing, Drying, Food Processing, Shawarma Machines, Specialised Printing Pre-Heating and Roasting. Available in low and high gas inlet pressure configurations to suit different application requirements."
     },
     // Laboratory Gas Equipment
     {
@@ -790,46 +852,39 @@ window.MARIAN_DATA = {
 
   installations: [
     {
-      title: "Hot Water Bath Vaporizer with Complete Assembly",
+      title: "Hot Water Bath Vaporizer – Complete Assembled Skid",
       sector: "Vaporizers & Gas Banks",
       location: "Turnkey Industrial Skid",
       image: "installations/hot water bath vaporaiser with complete assembly.jpeg",
-      description: "Pre-assembled mobile hot water-bath LPG vaporizer skid complete with dual-stage regulators, liquid trap, pressure gauges, and manifold header."
+      description: "Hot water bath vaporizer with float valve for water inlet, complete assembled skid with flanged ball valves for isolation, dirt trap, filters, SSOV, PRV, pressure gauges, safety relief valve etc."
     },
     {
-      title: "Vapo Right WBCV Compact Water-Bath Vaporizer",
-      sector: "Vaporizers & Gas Banks",
-      location: "Industrial & Commercial Skid",
-      image: "installations/vaporizer.jpeg",
-      description: "Compact GASSOL Vapo Right WBCV water-bath LPG vaporizer with flameproof control panel, strainer, solenoid valve, and safety relief."
-    },
-    {
-      title: "Commercial Kitchen LPG Pipeline & Burner Line",
+      title: "Commercial Kitchen LPG Pipeline Distribution",
       sector: "Hotel, Bakery & Commercial",
       location: "Commercial Kitchen Facility",
       image: "installations/WhatsApp Image 2026-12-20 at 13.23.14 (1).jpeg",
-      description: "Complete stainless kitchen cooking line with yellow-coded LPG distribution risers, individual regulators, isolation valves, and exhaust hoods."
+      description: "Commercial kitchen LPG pipeline distribution with second stage controllers for gas fired equipment."
     },
     {
-      title: "Dry LPG Vaporizer & Manifold Room with Fire Safety",
+      title: "LPG LOT System with Manifold & Dry Vaporizer",
       sector: "Vaporizers & Gas Banks",
       location: "Commercial & Hospitality Utility Room",
       image: "installations/WhatsApp Image 2026-12-20 at 13.23.14 (2).jpeg",
-      description: "Compact dry electric LPG vaporizer installation with color-coded liquid/vapour manifolds, pressure gauges, and modular fire suppression cylinders."
+      description: "LPG LOT system with manifold, dry vaporizer and other safety control system."
     },
     {
-      title: "Stainless Steel Water-Bath Vaporizer & LOT Manifold",
+      title: "Industrial LPG LOT Installation 100 kg/hr",
       sector: "Vaporizers & Gas Banks",
       location: "Industrial Manufacturing Plant",
       image: "installations/WhatsApp Image 2026-12-20 at 13.23.14 (4).jpeg",
-      description: "Skid-mounted stainless steel water-bath LPG vaporizer with flameproof control panels, multi-cylinder LOT pigtail header, and outdoor pipeline riser."
+      description: "Industrial LPG LOT installation of 100 kg/hr for the food industry."
     },
     {
-      title: "Twin Safecon Water-Bath Vaporizer & Regulator Skid",
+      title: "LPG LOT System – 425 kg Multi-Cylinder Installation",
       sector: "Vaporizers & Gas Banks",
       location: "Industrial Manufacturing Hub",
       image: "installations/WhatsApp Image 2026-12-20 at 13.23.15.jpeg",
-      description: "Twin Safecon EasyVap LPG vaporizers feeding a dual-stage regulator manifold skid with pressure gauges and isolation valves."
+      description: "Complete LPG storage and supply system with Dual Vaporizers and Dual-Stream Gas Trains, designed for a gas consumption capacity of 150 kg/hr. Application: Industrial Bakery, ensuring reliable, continuous and uninterrupted LPG supply and operational flexibility."
     },
     {
       title: "Twin Compact Water-Bath Vaporizer Skid",
@@ -839,39 +894,11 @@ window.MARIAN_DATA = {
       description: "Dual Vapo Right compact water-bath vaporizers with flameproof control panels, pressure gauges, and redundant regulation."
     },
     {
-      title: "First Stage High Pressure Gas Train & Metering Station",
-      sector: "Fuel Conversion & Burners",
-      location: "Process Industry",
-      image: "installations/First Stage High Pressure Gas Train.jpeg",
-      description: "Complete gas train assembly featuring gas filter, first & second stage regulators, safety shut-off, and rotary flow meter."
-    },
-    {
-      title: "Second Stage Low Pressure Gas Train",
-      sector: "Fuel Conversion & Burners",
-      location: "Industrial & Commercial Burner Line",
-      image: "installations/Second Stage Low pressure Gas train.jpeg",
-      description: "Second-stage low-pressure gas train skid with basket strainer, dual regulators, pressure gauges, and safety shut-off assembly."
-    },
-    {
-      title: "Second Stage Low Pressure Gas Train (Auto Control with Burner)",
-      sector: "Fuel Conversion & Burners",
-      location: "Industrial Furnace & Oven Line",
-      image: "installations/Second Stage Low Pressure Gas Train Auto Control with Burner.JPG",
-      description: "Overhead yellow-coded second-stage low-pressure gas train with motorized burner control valves, pressure switches, and regulator assembly."
-    },
-    {
-      title: "Auto Change-Over VOT Manifold with Bypass",
-      sector: "Vaporizers & Gas Banks",
-      location: "Commercial & Industrial Manifold Room",
-      image: "installations/Auto Change Over for VOT Manifold with ByPass.jpeg",
-      description: "Automated dual-bank VOT LPG cylinder manifold featuring solenoid changeover, dual regulators, manual bypass line, and pressure gauges."
-    },
-    {
-      title: "Air-Draft LPG Vaporizer & LOT Bank",
+      title: "Ambient Air Draft LPG Vaporizer Complete Skid",
       sector: "Vaporizers & Gas Banks",
       location: "Commercial & Industrial Facility",
       image: "installations/WhatsApp Image 2026-12-12 at 9.45.24 AM.jpeg",
-      description: "High-efficiency air-draft finned vaporizer coupled with multi-cylinder LOT header and dual pressure gauges."
+      description: "Ambient air draft LPG vaporizer complete skid, runs without electricity. Operational temperature: 11°C."
     },
     {
       title: "Hot Mix Plant Oil-to-LPG Conversion",
@@ -881,116 +908,109 @@ window.MARIAN_DATA = {
       description: "Conversion of heavy oil-fired rotary aggregate dryer to high-efficiency LPG burner train with forced-draft blower."
     },
     {
-      title: "Hot Mix Plant Bulk LPG Bank & Burner",
+      title: "Hot Mix Plant LPG Installation",
       sector: "Hot Mix Plants",
       location: "Highway Asphalt Plant",
       image: "installations/hero.jpeg",
-      description: "Turnkey 40+ cylinder LPG manifold yard feeding an automated rotary drum burner train."
+      description: "Fully automatic LPG system."
     },
     {
-      title: "High-Velocity Multi-Burner Heating Line",
+      title: "High Velocity Multi-Burner Rack for Castor Pre-Heating",
       sector: "Fuel Conversion & Burners",
       location: "Steel & Roll Heating Unit",
       image: "installations/IMG_20170616_161604.jpg",
-      description: "Synchronized multi-lance high-velocity LPG burners with air-gas ratio mixing and forced air manifold."
+      description: "Custom designed Gas–Air Proportioning System with Forced-Air and Gas Mixing Venturi System. Enables quick heating with variable manual settings of Fuel/Air to produce rich and lean fuel mixture for short and long flames. Suitable for LPG / Propane and NG fuels."
     },
     {
-      title: "Industrial Roll Pre-Heating Burner Rig",
+      title: "High Velocity Multi-Burner Rack for Castor Pre-Heating",
       sector: "Fuel Conversion & Burners",
       location: "Heavy Engineering Shop",
       image: "installations/IMG_20170616_145154_AO_HDR.jpg",
-      description: "Mobile industrial multi-torch heating frame with Wesman blower, flexible SS hoses, and individual needle control."
+      description: "Custom designed Gas–Air Proportioning System with Forced-Air and Gas Mixing Venturi System. Enables quick heating with variable manual settings of Fuel/Air to produce rich and lean fuel mixture for short and long flames. Suitable for LPG / Propane and NG fuels."
     },
     {
-      title: "Compact Water-Bath Vaporizer & 20-Cyl Yard",
+      title: "LOT LPG System with 200 kg/hr Vaporizer",
       sector: "Vaporizers & Gas Banks",
       location: "Industrial Heat Treatment Plant",
       image: "installations/DSC03314.JPG",
-      description: "Outdoor fenced LOT manifold with flameproof water-bath vaporizer and dual-stage pressure reduction."
+      description: "Engineered LPG bulk cylinder installation with a 200 kg/hr vaporizer, designed to supply multiple burner zones of a heat treatment furnace. Complete with a fully automatic gas train and Burner Management System (BMS) for safe, reliable and efficient gas distribution and combustion control."
     },
     {
-      title: "425 kg Jumbo LOT Cylinder Bank & Twin Vaporizers",
+      title: "425 kg LOT LPG System with Dual 100 kg/hr Vaporizers",
       sector: "Vaporizers & Gas Banks",
       location: "Industrial Manufacturing Hub",
       image: "installations/WhatsApp Image 2026-08-01 at 5.16.44 PM.jpeg",
-      description: "Covered shed installation with 425 kg bulk LOT cylinders, QRC couplings, and twin Saficon vaporizers."
+      description: "Engineered multi-cylinder LPG installation with dual 100 kg/hr vaporizers and a dual-stream gas train, designed to cater to the gas demand of multiple burner zones in an industrial bakery tunnel oven. The system incorporates fully automatic monoblock burners, individual second-stage gas trains and a Burner Management System (BMS), ensuring safe gas distribution, efficient combustion and precise temperature control."
     },
     {
-      title: "Commercial Dry Vaporizer & Dual-Stage Manifold",
+      title: "Commercial LPG LOT System with 50 kg/hr Dry Vaporizer for Restaurant",
       sector: "Hotel, Bakery & Commercial",
       location: "Shruti Veg Restaurant & Kitchen",
       image: "installations/Shruti Veg.jpeg",
-      description: "Compact wall-mounted dry LPG vaporizer with dual-stage regulator skid, strainer, and high-pressure manifold."
+      description: "Engineered commercial LPG installation incorporating a 50 kg/hr dry vaporizer and gas distribution train, designed to meet the LPG demand of multiple cooking burners for bulk cooking and à la carte operations. The system ensures reliable gas supply, consistent burner performance and safe, efficient kitchen operations."
     },
     {
-      title: "Vapo Right 25 Dry Vaporizer Commercial Setup",
+      title: "Commercial LPG LOT System with 25 kg/hr Dry Vaporizer for Restaurant",
       sector: "Hotel, Bakery & Commercial",
       location: "Commercial Kitchen & Bakery",
       image: "installations/WhatsApp Image 2026-11-26 at 4.30.41 PM.jpeg",
-      description: "25 kg/hr dry electric vaporizer serving a 5-cylinder LOT manifold with isolation ball valves and bypass."
+      description: "Engineered commercial LPG installation incorporating a 25 kg/hr dry vaporizer and gas distribution train, designed to meet the LPG requirements of multiple cooking burners for à la carte operations. The system ensures a reliable and continuous gas supply, consistent burner performance and safe, efficient kitchen operations."
     },
     {
-      title: "Tuli Hotel Two-Tier LPG Cylinder Bank",
+      title: "Commercial LPG VOT System with Two-Tier LPG Gas Bank and Automatic Changeover for Three-Star Hotel",
       sector: "Hotel, Bakery & Commercial",
       location: "Hotel Tuli International",
       image: "installations/tuli.JPG",
-      description: "Lockable multi-tier steel cylinder cage housing dual-bank VOT manifold for uninterrupted hospitality kitchen operations."
+      description: "Engineered 25 kg/hr commercial LPG installation featuring a two-tier cylinder bank with automatic changeover and a centralised gas distribution network from the basement to kitchens on multiple floors and the rooftop pantry. Equipped with primary and secondary pressure regulation, the system ensures uninterrupted LPG supply to multiple cooking appliances, supporting simultaneous banquet and à la carte operations with safety and reliability."
     },
     {
-      title: "Dual-Line Industrial LPG Manifold Room",
+      title: "Commercial LPG LOT System with 50 kg/hr Dry Vaporizer and VOT Manifold Backup for Hospital & Student Mess Catering",
       sector: "Hotel, Bakery & Commercial",
       location: "Commercial Food Processing",
       image: "installations/IMG20230208114656.jpg",
-      description: "Red liquid & yellow vapour coded header lines with dual regulator bypass and gas leak sensor wiring."
+      description: "Engineered commercial LPG installation featuring a 50 kg/hr dry vaporizer, gas distribution train and VOT cylinder manifold backup, designed to meet the high-volume bulk cooking requirements of hospital and student mess facilities catering to approximately 4,000 people per meal across breakfast, lunch and dinner services. The system ensures reliable gas availability, operational continuity and safe, efficient kitchen operation."
     },
     {
-      title: "Laboratory LPG Copper Pipeline & Bench Turrets",
+      title: "Centralised Low-Pressure LPG Distribution System for Pharmaceutical & Agricultural Laboratories",
       sector: "Labs, O₂, N₂ & Air Pipelines",
       location: "Educational & Research Laboratory",
       image: "installations/sm shankar nagar.jpg",
-      description: "Complete laboratory gas reticulation with overhead copper headers and multi-bench brass gas taps."
+      description: "Engineered centralised LPG distribution network operating at 11\" WC low pressure, designed to supply multiple laboratories in a pharmaceutical college. The system provides individual Bunsen burner connections at each laboratory worktable, enabling students to conduct practical experiments and heating applications with a reliable, controlled and safe gas supply."
     },
     {
-      title: "Industrial Oxygen Cylinder Manifold & Regulator",
+      title: "High-Pressure Industrial Gas Manifold System – Nitrogen / Oxygen",
       sector: "Labs, O₂, N₂ & Air Pipelines",
       location: "Steel Fabrication & Cutting Unit",
       image: "installations/Oxygen Syt.JPG",
-      description: "High-pressure stainless steel Oxygen manifold with 300-bar braided pigtails and dual-gauge regulator."
+      description: "Engineered high-pressure gas manifold system fabricated in SS 304, designed for Nitrogen and Oxygen applications with a working pressure of 200 bar. Equipped with individual NRVs at each cylinder inlet and a high-flow 1\" brass pressure regulating valve (PRV), with an adjustable outlet pressure range of 5–20 bar and a flow rating of 150 m³/hr, ensuring reliable gas supply, controlled pressure regulation and safe distribution."
     },
     {
-      title: "20-Cylinder Industrial O₂ / N₂ Manifold Rack",
+      title: "High-Pressure Industrial Gas Manifold System – 200 Bar",
       sector: "Labs, O₂, N₂ & Air Pipelines",
       location: "CNC Plasma & Manufacturing Plant",
       image: "installations/DSC04324.JPG",
-      description: "Heavy-duty dual-row Oxygen & Nitrogen cylinder rack with copper pigtails and master header regulation."
+      description: "Engineered high-pressure Argon gas manifold system fabricated in Copper and Brass, designed for a working pressure of 200 bar. Equipped with NRVs and Copper Pigtails at each cylinder inlet, and a high-flow brass pressure regulating valve (PRV) with an adjustable outlet pressure range of 1–10 bar and a flow capacity of 30 m³/hr."
     },
     {
-      title: "6-Cylinder SS Gas Manifold (O₂ / N₂ / CO₂)",
+      title: "High-Pressure Industrial Argon Gas Manifold System – 200 Bar",
       sector: "Labs, O₂, N₂ & Air Pipelines",
       location: "Industrial & Testing Facility",
       image: "installations/IMG20210713182733.jpg",
-      description: "Precision welded SS-316 manifold header with high-pressure needle valves and bull-nose connections."
+      description: "Engineered high-pressure Argon gas manifold system fabricated in SS 304, designed for a working pressure of 200 bar. Equipped with individual 500-bar cylinder isolation valves, NRVs at each cylinder inlet and a high-flow brass pressure regulating valve (PRV) with an adjustable outlet pressure range of 1–12 bar and a flow capacity of 30 m³/hr. Integrated with a Gas Full/Empty Alarm System for cylinder bank monitoring, ensuring reliable gas supply, controlled pressure regulation, operational continuity and safety."
     },
     {
-      title: "Cryogenic O₂ / N₂ Ambient Vaporizer Commissioning",
+      title: "Installation of Industrial Gas Distribution Pipelines from Cryogenic Liquid Gas Systems",
       sector: "Labs, O₂, N₂ & Air Pipelines",
       location: "Industrial Gas Plant",
       image: "installations/WhatsApp Image 2026-12-12 at 3.12.12 PM.jpeg",
-      description: "On-site supervision by Founder Mr. Marian. P. Francis during cryogenic ambient vaporizer and manifold commissioning."
+      description: "Engineering and installation of gas distribution pipelines connected to the outlet of cryogenic liquid storage and vaporization systems, designed for safe and reliable distribution of industrial gases to multiple points of use for an industry."
     },
     {
-      title: "DRI-X Compact Dry Vaporizer Installation",
-      sector: "Vaporizers & Gas Banks",
-      location: "Commercial Canteen Setup",
-      image: "installations/WhatsApp Image 2026-08-20 at 1.21.07 PM.jpeg",
-      description: "Wall-mounted DRI-X dry vaporizer paired with condensate trap, regulator, and multi-outlet gas header."
-    },
-    {
-      title: "Automated Burner Gas Train with Flow Meter",
+      title: "Second-Stage LPG Gas Train with Flow Meter for Rotational Moulding Burner",
       sector: "Fuel Conversion & Burners",
       location: "Industrial Oven & Boiler Unit",
       image: "installations/IMG20250109184732.jpg",
-      description: "Pre-commissioned yellow-coded gas train with diaphragm flow meter, control panel, and burner hose drop."
+      description: "Engineered second-stage LPG gas train incorporating pressure regulation, flow control and a gas flow meter for monitoring fuel consumption for rotational moulding (Roto Moulding) ovens."
     }
   ],
 
@@ -1002,14 +1022,15 @@ window.MARIAN_DATA = {
       description: "Precision copper gas piping installations, brazed manifolds, pressure testing, and burner commissioning.",
       videos: [
         {
-          title: "Copper Pipeline Site Commissioning",
+          title: "LPG Installation in Laboratories",
           src: "installations/sos.mp4",
           tag: "Copper Pipelines"
         },
         {
-          title: "Copper Gas Pipeline Installation",
+          title: "LPG Copper Pipeline Installation – Centralised Gas Distribution",
           src: "videos/copper pipleline installtion/VN20261220_234313.mp4",
           tag: "Copper Pipelines",
+          desc: "Installation of an LPG copper pipeline network from the cylinder storage area on the ground floor to the kitchen, ensuring safe, reliable and continuous gas distribution to the cooking appliances.",
           portrait: true
         }
       ]
@@ -1021,22 +1042,22 @@ window.MARIAN_DATA = {
       description: "Turnkey LPG cylinder manifolds, vaporizers, gas trains, and industrial pipeline setups.",
       videos: [
         {
-          title: "LPG Manifold & Vaporizer Commissioning — Site 1",
+          title: "LPG System Installation — Site 1",
           src: "videos/lpg installation/VN20261220_224054.mp4",
           tag: "LPG Installations"
         },
         {
-          title: "LPG Pipeline & Gas Train Setup — Site 2",
+          title: "LPG System Installation — Site 2",
           src: "videos/lpg installation/VN20261220_225423.mp4",
           tag: "LPG Installations"
         },
         {
-          title: "Bulk LPG Cylinder Bank Installation — Site 3",
+          title: "LPG System Installation — Site 3",
           src: "videos/lpg installation/VN20261220_230819.mp4",
           tag: "LPG Installations"
         },
         {
-          title: "Industrial LPG Distribution Line — Site 4",
+          title: "LPG System Testing — Site 4",
           src: "videos/lpg installation/VN20261220_232544.mp4",
           tag: "LPG Installations",
           portrait: true
@@ -1050,19 +1071,19 @@ window.MARIAN_DATA = {
       description: "High-pressure Oxygen (O₂) cylinder manifolds, copper headers, and safety distribution lines.",
       videos: [
         {
-          title: "Oxygen Manifold & Header Line — Site 1",
+          title: "Industrial Oxygen Pipeline System Installation",
           src: "videos/oxygen/VN20261220_214101.mp4",
           tag: "Oxygen Pipelines",
           portrait: true
         },
         {
-          title: "Industrial Oxygen Supply System — Site 2",
+          title: "Industrial Oxygen Manifold Testing & Installation",
           src: "videos/oxygen/VN20261220_220604.mp4",
           tag: "Oxygen Pipelines",
           portrait: true
         },
         {
-          title: "High-Pressure Oxygen Distribution — Site 3",
+          title: "Industrial Oxygen Pipeline System Installation – Testing – Trials",
           src: "videos/oxygen/VN20261220_222603.mp4",
           tag: "Oxygen Pipelines",
           portrait: true

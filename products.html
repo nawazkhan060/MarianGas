@@ -116,17 +116,17 @@
         .map((p) => `
           <div class="slider-card-item">
             <div class="industrial-card h-100 d-flex flex-column">
-              <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">
-                <img src="${safe(p.image)}" alt="${p.name}" loading="lazy" decoding="async">
+              <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">
+                <img src="${safe(p.image)}" alt="${window.marianEsc(p.name)}" loading="lazy" decoding="async">
                 <span class="position-absolute top-0 start-0 m-2 badge bg-danger">${p.category}</span>
                 <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> Inspect</span></div>
               </div>
               <div class="p-3 d-flex flex-column flex-grow-1">
                 <h6 class="fw-bold mb-1">${p.name}</h6>
-                <div class="small text-muted mb-3">${p.tag || ""}</div>
+                ${window.marianCardDesc(p)}
                 <div class="mt-auto pt-2 border-top">
                   <button type="button" class="btn-outline-brand w-100 py-1.5 small"
-                    onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">
+                    onclick="openMarianPreview({image: '${p.image}'})">
                     View Details <i class="bi bi-arrow-right ms-1"></i>
                   </button>
                 </div>
@@ -163,7 +163,7 @@
         const q = searchInput.value.trim().toLowerCase();
         const filtered = DATA.products.filter((p) => {
           const matchesCat = activeCategory === "All" || p.category === activeCategory;
-          const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.tag && p.tag.toLowerCase().includes(q));
+          const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.tag && p.tag.toLowerCase().includes(q)) || (p.desc && p.desc.toLowerCase().includes(q));
           return matchesCat && matchesSearch;
         });
 
@@ -181,16 +181,16 @@
         const cardHtml = (p) => `
             <div class="col-sm-6 col-md-4 col-lg-3">
               <div class="industrial-card h-100 d-flex flex-column">
-                <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">
-                  <img src="${safe(p.image)}" alt="${p.name}" loading="lazy" decoding="async">
+                <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">
+                  <img src="${safe(p.image)}" alt="${window.marianEsc(p.name)}" loading="lazy" decoding="async">
                   <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> Inspect</span></div>
                 </div>
                 <div class="p-3 d-flex flex-column flex-grow-1">
-                  <h6 class="fw-bold text-dark mb-1" style="cursor:pointer;" onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">${p.name}</h6>
-                  <div class="small text-muted mb-3">${p.tag || ""}</div>
+                  <h6 class="fw-bold text-dark mb-1" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">${p.name}</h6>
+                  ${window.marianCardDesc(p)}
                   <div class="mt-auto pt-2 border-top">
                     <button type="button" class="btn-outline-brand w-100 py-1.5 small"
-                      onclick="openMarianPreview({title: '${p.name.replace(/'/g, "\\'")}', tag: '${p.category.replace(/'/g, "\\'")}', image: '${p.image}', subtag: '${(p.tag || "").replace(/'/g, "\\'")}'})">
+                      onclick="openMarianPreview({image: '${p.image}'})">
                       View Details <i class="bi bi-arrow-right ms-1"></i>
                     </button>
                   </div>
