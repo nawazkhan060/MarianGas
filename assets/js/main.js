@@ -51,7 +51,7 @@
     if (!text) return `<div class="mb-3"></div>`;
     const imgArg = p.image.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     const readMore = text.length > CARD_DESC_LIMIT
-      ? `<button type="button" class="card-read-more" onclick="openMarianPreview({image: '${escapeHtml(imgArg)}'})">Read more</button>`
+      ? `<button type="button" class="card-read-more" onclick="openMarianPreview({image: '${escapeHtml(imgArg)}'})">Read More...</button>`
       : "";
     return `<div class="small mb-3"><span class="card-desc-clamp card-red-desc">${escapeHtml(text)}</span>${readMore}</div>`;
   };
@@ -386,7 +386,7 @@
                     <h4 class="font-display fw-bold text-dark mb-1" id="previewModalTitle">Item Title</h4>
                     <div class="mb-3" id="previewModalDescWrap">
                       <div class="preview-red-desc" id="previewModalDesc"></div>
-                      <button type="button" class="card-read-more" id="previewDescToggle">Read more</button>
+                      <button type="button" class="card-read-more" id="previewDescToggle">Read More...</button>
                     </div>
 
                     <div class="preview-feature-row mb-3 mb-sm-4">
@@ -451,7 +451,7 @@
     }
     const overflowing = descEl.scrollHeight > descEl.clientHeight + 1;
     toggle.style.display = overflowing ? "" : "none";
-    toggle.textContent = "Read more";
+    toggle.textContent = "Read More...";
   }
 
   function populatePreviewModal(item) {
