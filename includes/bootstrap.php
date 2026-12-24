@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 define('APP_ROOT', dirname(__DIR__));
+date_default_timezone_set('Asia/Kolkata');
 
 $GLOBALS['APP_CONFIG'] = is_file(APP_ROOT . '/config.php') ? require APP_ROOT . '/config.php' : null;
 
@@ -39,6 +40,8 @@ function db(): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
     ]);
+    // Keep MySQL times (NOW(), TIMESTAMP columns) in the same zone as PHP (India).
+    $pdo->exec("SET time_zone = '+05:30'");
     return $pdo;
 }
 

@@ -3,6 +3,11 @@ require_once __DIR__ . '/_layout.php';
 require_admin();
 
 // Company details used across the site (header, footer, WhatsApp/call buttons, contact page)
+$sections = [
+    'Business'   => ['icon' => 'bi-building', 'keys' => ['name', 'tagline', 'founder', 'experienceYears', 'installationsCount', 'gases']],
+    'Contact'    => ['icon' => 'bi-telephone', 'keys' => ['phones', 'primaryPhone', 'whatsappNumber', 'email']],
+    'Address & links' => ['icon' => 'bi-geo-alt', 'keys' => ['address', 'shortAddress', 'mapsUrl', 'instagramUrl']],
+];
 $fields = [
     'name'               => ['label' => 'Company name', 'type' => 'text'],
     'tagline'            => ['label' => 'Tagline', 'type' => 'text'],
@@ -43,31 +48,37 @@ try {
     admin_fatal($err);
 }
 
-admin_header('Company details', 'settings');
+admin_header('Company details', 'settings', ['Dashboard' => 'index.php', 'Company details' => null]);
+admin_page_head('Company details', 'Used in the header, footer, contact page and the Call / WhatsApp buttons.');
 ?>
-<h1 class="h3 fw-bold mb-1">Company details</h1>
-<p class="text-muted mb-3">Used in the header, footer, contact page and WhatsApp/Call buttons.</p>
-<form method="post" class="card border-0 shadow-sm">
-  <div class="card-body p-3 p-md-4">
-    <?= csrf_field() ?>
-    <div class="row g-3">
-      <?php foreach ($fields as $name => $f):
-          $val = $current[$name] ?? '';
-          if (is_array($val)) { $val = implode(', ', $val); } ?>
-        <div class="<?= $f['type'] === 'textarea' ? 'col-12' : 'col-md-6' ?>">
-          <label class="form-label fw-semibold" for="s_<?= e($name) ?>"><?= e($f['label']) ?></label>
-          <?php if ($f['type'] === 'textarea'): ?>
-            <textarea class="form-control" id="s_<?= e($name) ?>" name="<?= e($name) ?>" rows="2"><?= e($val) ?></textarea>
-          <?php else: ?>
-            <input class="form-control" id="s_<?= e($name) ?>" name="<?= e($name) ?>" value="<?= e($val) ?>">
-          <?php endif; ?>
-          <?php if (!empty($f['help'])): ?><div class="form-text"><?= e($f['help']) ?></div><?php endif; ?>
+<form method="post" novalidate>
+  <?= csrf_field() ?>
+  <div class="d-flex flex-column gap-4">
+    <?php foreach ($sections as $sectionName => $section): ?>
+      <div class="panel">
+        <div class="panel-head"><h2 class="panel-title"><i class="bi <?= e($section['icon']) ?>"></i> <?= e($sectionName) ?></h2></div>
+        <div class="panel-body">
+          <div class="row g-3">
+            <?php foreach ($section['keys'] as $name): $f = $fields[$name];
+                $val = $current[$name] ?? '';
+                if (is_array($val)) { $val = implode(', ', $val); } ?>
+              <div class="<?= $f['type'] === 'textarea' ? 'col-12' : 'col-md-6' ?>">
+                <label class="form-label" for="s_<?= e($name) ?>"><?= e($f['label']) ?></label>
+                <?php if ($f['type'] === 'textarea'): ?>
+                  <textarea class="form-control" id="s_<?= e($name) ?>" name="<?= e($name) ?>" rows="2" data-autogrow><?= e($val) ?></textarea>
+                <?php else: ?>
+                  <input class="form-control" id="s_<?= e($name) ?>" name="<?= e($name) ?>" value="<?= e($val) ?>">
+                <?php endif; ?>
+                <?php if (!empty($f['help'])): ?><div class="form-text"><?= e($f['help']) ?></div><?php endif; ?>
+              </div>
+            <?php endforeach; ?>
+          </div>
         </div>
-      <?php endforeach; ?>
-    </div>
+      </div>
+    <?php endforeach; ?>
   </div>
-  <div class="card-footer bg-white p-3">
-    <button class="btn btn-danger"><i class="bi bi-check-lg"></i> Save</button>
+  <div class="save-bar">
+    <button class="btn btn-danger px-4" data-submit-label="Saving…"><i class="bi bi-check-lg me-1"></i> Save changes</button>
   </div>
 </form>
 <?php

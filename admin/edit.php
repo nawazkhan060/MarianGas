@@ -113,67 +113,137 @@ try {
 }
 
 $title = ($id > 0 ? 'Edit ' : 'Add ') . strtolower($ent['singular']);
-admin_header(ucfirst($title), $key);
-?>
-<nav class="small mb-2"><a href="list.php?e=<?= e($key) ?>" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to <?= e(strtolower($ent['label'])) ?></a></nav>
-<h1 class="h3 fw-bold mb-3"><?= e(ucfirst($title)) ?></h1>
 
+// Split fields: media, switches and sort order go in the side column.
+$mainFields = $sideMedia = $sideToggles = $sideMeta = [];
+foreach ($fields as $name => $f) {
+    if (in_array($f['type'], ['image', 'video'], true)) {
+        $sideMedia[$name] = $f;
+    } elseif ($f['type'] === 'checkbox') {
+        $sideToggles[$name] = $f;
+    } elseif ($name === 'sort_order') {
+        $sideMeta[$name] = $f;
+    } else {
+        $mainFields[$name] = $f;
+    }
+}
+$heading = $id > 0 ? (string) ($row['name'] ?? $row['title'] ?? $row['heading'] ?? ucfirst($title)) : ucfirst($title);
+
+function render_label(string $idAttr, array $f): void
+{
+    echo '<label class="form-label" for="' . e($idAttr) . '">' . e($f['label'])
+        . (!empty($f['required']) ? ' <span class="text-danger">*</span>' : '') . '</label>';
+}
+
+admin_header(ucfirst($title), $key, ['Dashboard' => 'index.php', $ent['label'] => 'list.php?e=' . $key, ucfirst($title) => null]);
+admin_page_head($heading, $id > 0 ? $ent['singular'] . ' #' . $id : 'Fill in the details below and press Save.');
+?>
 <?php if ($errors): ?>
-  <div class="alert alert-danger"><ul class="mb-0"><?php foreach ($errors as $msg): ?><li><?= e($msg) ?></li><?php endforeach; ?></ul></div>
+  <div class="alert alert-danger auth-alert mb-4"><i class="bi bi-exclamation-octagon-fill"></i>
+    <div><strong>Please fix the following:</strong><ul class="mb-0 mt-1 ps-3"><?php foreach ($errors as $msg): ?><li><?= e($msg) ?></li><?php endforeach; ?></ul></div>
+  </div>
 <?php endif; ?>
 
-<form method="post" enctype="multipart/form-data" class="card border-0 shadow-sm">
-  <div class="card-body p-3 p-md-4">
-    <?= csrf_field() ?>
-    <div class="row g-3">
-      <?php foreach ($fields as $name => $f): $val = $row[$name] ?? ''; $idAttr = 'f_' . $name; ?>
-        <?php $wide = in_array($f['type'], ['textarea', 'image', 'video'], true) || $name === 'name' || $name === 'title' || $name === 'heading'; ?>
-        <div class="<?= $wide ? 'col-12' : 'col-md-6' ?>">
-          <?php if ($f['type'] === 'checkbox'): ?>
-            <div class="form-check form-switch mt-md-4">
-              <input class="form-check-input" type="checkbox" role="switch" id="<?= $idAttr ?>" name="<?= e($name) ?>" value="1" <?= (int) $val ? 'checked' : '' ?>>
-              <label class="form-check-label fw-semibold" for="<?= $idAttr ?>"><?= e($f['label']) ?></label>
-            </div>
-          <?php else: ?>
-            <label class="form-label fw-semibold" for="<?= $idAttr ?>"><?= e($f['label']) ?><?= !empty($f['required']) ? ' <span class="text-danger">*</span>' : '' ?></label>
-            <?php if ($f['type'] === 'textarea'): ?>
-              <textarea class="form-control" id="<?= $idAttr ?>" name="<?= e($name) ?>" rows="<?= (int) ($f['rows'] ?? 4) ?>"><?= e($val) ?></textarea>
-            <?php elseif ($f['type'] === 'select'): ?>
-              <select class="form-select" id="<?= $idAttr ?>" name="<?= e($name) ?>" <?= !empty($f['required']) ? 'required' : '' ?>>
-                <option value="">— Choose —</option>
-                <?php foreach ($options[$name] as $optId => $optLabel): ?>
-                  <option value="<?= (int) $optId ?>" <?= (int) $val === (int) $optId ? 'selected' : '' ?>><?= e($optLabel) ?></option>
-                <?php endforeach; ?>
-              </select>
-            <?php elseif ($f['type'] === 'image'): ?>
-              <div class="d-flex flex-wrap gap-3 align-items-start">
-                <img src="<?= $val ? '../' . e(media_url((string) $val)) : '' ?>" alt="" class="admin-preview <?= $val ? '' : 'd-none' ?>" data-preview-for="<?= $idAttr ?>">
-                <div class="flex-grow-1">
-                  <input class="form-control" type="file" id="<?= $idAttr ?>" name="<?= e($name) ?>" accept="image/jpeg,image/png,image/webp" data-preview-input>
-                  <div class="form-text"><?= $val ? 'Leave empty to keep the current photo. ' : '' ?>JPG, PNG or WEBP. It is resized automatically for the website.</div>
-                </div>
+<form method="post" enctype="multipart/form-data" novalidate>
+  <?= csrf_field() ?>
+  <div class="row g-4">
+    <div class="<?= ($sideMedia || $sideToggles || $sideMeta) ? 'col-lg-8' : 'col-12' ?>">
+      <div class="panel">
+        <div class="panel-head"><h2 class="panel-title"><i class="bi bi-pencil-square"></i> Details</h2></div>
+        <div class="panel-body">
+          <div class="row g-3">
+            <?php foreach ($mainFields as $name => $f): $val = $row[$name] ?? ''; $idAttr = 'f_' . $name;
+                $wide = $f['type'] === 'textarea' || in_array($name, ['name', 'title', 'heading'], true); ?>
+              <div class="<?= $wide ? 'col-12' : 'col-md-6' ?>">
+                <?php if ($f['type'] === 'textarea'): ?>
+                  <div class="d-flex justify-content-between align-items-end">
+                    <?php render_label($idAttr, $f); ?>
+                    <span class="char-count mb-1" data-count-for="<?= $idAttr ?>"></span>
+                  </div>
+                  <textarea class="form-control" id="<?= $idAttr ?>" name="<?= e($name) ?>" rows="<?= (int) ($f['rows'] ?? 4) ?>" data-autogrow><?= e($val) ?></textarea>
+                <?php elseif ($f['type'] === 'select'): ?>
+                  <?php render_label($idAttr, $f); ?>
+                  <select class="form-select" id="<?= $idAttr ?>" name="<?= e($name) ?>" <?= !empty($f['required']) ? 'required' : '' ?>>
+                    <option value="">— Choose —</option>
+                    <?php foreach ($options[$name] as $optId => $optLabel): ?>
+                      <option value="<?= (int) $optId ?>" <?= (int) $val === (int) $optId ? 'selected' : '' ?>><?= e($optLabel) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                <?php else: ?>
+                  <?php render_label($idAttr, $f); ?>
+                  <input class="form-control <?= in_array($name, ['name', 'title', 'heading'], true) ? 'form-control-lg fw-semibold' : '' ?>" type="<?= $f['type'] === 'number' ? 'number' : 'text' ?>" id="<?= $idAttr ?>" name="<?= e($name) ?>" value="<?= e($val) ?>" <?= !empty($f['required']) ? 'required' : '' ?>>
+                <?php endif; ?>
+                <?php if (!empty($f['help'])): ?><div class="form-text"><?= e($f['help']) ?></div><?php endif; ?>
               </div>
-            <?php elseif ($f['type'] === 'video'): ?>
-              <?php if ($val): ?>
-                <video src="../<?= e(media_url((string) $val)) ?>" class="admin-preview-video mb-2" controls preload="metadata"></video>
-              <?php endif; ?>
-              <input class="form-control" type="file" id="<?= $idAttr ?>" name="<?= e($name) ?>" accept="video/mp4">
-              <div class="form-text"><?= $val ? 'Leave empty to keep the current video. ' : '' ?>MP4 only. Large videos can take a while to upload.</div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <?php if ($sideMedia || $sideToggles || $sideMeta): ?>
+    <div class="col-lg-4 d-flex flex-column gap-4">
+      <?php foreach ($sideMedia as $name => $f): $val = (string) ($row[$name] ?? ''); $idAttr = 'f_' . $name; ?>
+        <div class="panel">
+          <div class="panel-head"><h2 class="panel-title"><i class="bi <?= $f['type'] === 'image' ? 'bi-image' : 'bi-film' ?>"></i> <?= e($f['label']) ?><?= !empty($f['required']) ? ' <span class="text-danger">*</span>' : '' ?></h2></div>
+          <div class="panel-body">
+            <?php if ($f['type'] === 'image'): ?>
+              <label class="dropzone" data-dropzone>
+                <img src="<?= $val ? '../' . e(media_url($val)) : '' ?>" alt="" class="dropzone-preview <?= $val ? '' : 'd-none' ?>" data-preview-for="<?= $idAttr ?>">
+                <div class="dropzone-empty <?= $val ? 'd-none' : '' ?>" data-empty-for="<?= $idAttr ?>">
+                  <i class="bi bi-cloud-arrow-up"></i>
+                  <div class="fw-semibold text-dark">Drop a photo here</div>
+                  <div class="small">or click to choose</div>
+                </div>
+                <div class="dropzone-hint"><?= $val ? '<strong>Click or drop</strong> to replace the photo' : 'JPG, PNG or WEBP · resized automatically' ?></div>
+                <input type="file" id="<?= $idAttr ?>" name="<?= e($name) ?>" accept="image/jpeg,image/png,image/webp" data-preview-input>
+              </label>
             <?php else: ?>
-              <input class="form-control" type="<?= $f['type'] === 'number' ? 'number' : 'text' ?>" id="<?= $idAttr ?>" name="<?= e($name) ?>" value="<?= e($val) ?>" <?= !empty($f['required']) ? 'required' : '' ?>>
+              <?php if ($val): ?><video src="../<?= e(media_url($val)) ?>" class="admin-preview-video mb-3" controls preload="metadata"></video><?php endif; ?>
+              <label class="dropzone" data-dropzone>
+                <div class="dropzone-empty">
+                  <i class="bi bi-camera-reels"></i>
+                  <div class="fw-semibold text-dark" data-file-name-for="<?= $idAttr ?>"><?= $val ? 'Replace video' : 'Drop an MP4 here' ?></div>
+                  <div class="small">or click to choose</div>
+                </div>
+                <div class="dropzone-hint">MP4 only · big files can take a while</div>
+                <input type="file" id="<?= $idAttr ?>" name="<?= e($name) ?>" accept="video/mp4" data-file-input>
+              </label>
             <?php endif; ?>
-            <?php if (!empty($f['help'])): ?><div class="form-text"><?= e($f['help']) ?></div><?php endif; ?>
-          <?php endif; ?>
+          </div>
         </div>
       <?php endforeach; ?>
+
+      <?php if ($sideToggles || $sideMeta): ?>
+        <div class="panel">
+          <div class="panel-head"><h2 class="panel-title"><i class="bi bi-sliders"></i> Settings</h2></div>
+          <div class="panel-body py-2">
+            <?php foreach ($sideToggles as $name => $f): $idAttr = 'f_' . $name; ?>
+              <div class="toggle-row form-switch ps-0">
+                <label for="<?= $idAttr ?>"><?= e($f['label']) ?></label>
+                <input class="form-check-input" type="checkbox" role="switch" id="<?= $idAttr ?>" name="<?= e($name) ?>" value="1" <?= (int) ($row[$name] ?? 0) ? 'checked' : '' ?>>
+              </div>
+            <?php endforeach; ?>
+            <?php foreach ($sideMeta as $name => $f): $idAttr = 'f_' . $name; ?>
+              <div class="py-3">
+                <label class="form-label" for="<?= $idAttr ?>"><?= e($f['label']) ?></label>
+                <input class="form-control" type="number" id="<?= $idAttr ?>" name="<?= e($name) ?>" value="<?= e($row[$name] ?? 0) ?>">
+                <?php if (!empty($f['help'])): ?><div class="form-text"><?= e($f['help']) ?></div><?php endif; ?>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      <?php endif; ?>
     </div>
-  </div>
-  <div class="card-footer bg-white d-flex flex-wrap gap-2 p-3">
-    <button class="btn btn-danger" data-submit-label="Saving…"><i class="bi bi-check-lg"></i> Save</button>
-    <?php if ($id === 0): ?>
-      <button class="btn btn-outline-danger" name="save_new" value="1" data-submit-label="Saving…"><i class="bi bi-plus-lg"></i> Save &amp; add another</button>
     <?php endif; ?>
-    <a href="list.php?e=<?= e($key) ?>" class="btn btn-link ms-auto">Cancel</a>
+  </div>
+
+  <div class="save-bar">
+    <button class="btn btn-danger px-4" data-submit-label="Saving…"><i class="bi bi-check-lg me-1"></i> Save</button>
+    <?php if ($id === 0): ?>
+      <button class="btn btn-outline-danger" name="save_new" value="1" data-submit-label="Saving…"><i class="bi bi-plus-lg me-1"></i> Save &amp; add another</button>
+    <?php endif; ?>
+    <a href="list.php?e=<?= e($key) ?>" class="btn btn-link text-decoration-none text-muted ms-auto">Cancel</a>
   </div>
 </form>
 <?php

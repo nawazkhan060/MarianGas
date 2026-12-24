@@ -11,7 +11,7 @@ return [
         'table' => 'products', 'order' => 'sort_order, id',
         'list' => ['image', 'name', 'category_id', 'featured', 'active'],
         'search' => ['name', 'description', 'tag'],
-        'filter' => 'category_id',
+        'filter' => 'category_id', 'filter_all' => 'All categories',
         'fields' => [
             'name'        => ['label' => 'Heading', 'type' => 'text', 'required' => true],
             'description' => ['label' => 'Description', 'type' => 'textarea', 'rows' => 6,
@@ -57,7 +57,7 @@ return [
         'table' => 'videos', 'order' => 'group_id, sort_order, id',
         'list' => ['title', 'group_id', 'portrait', 'active'],
         'search' => ['title', 'description', 'tag'],
-        'filter' => 'group_id',
+        'filter' => 'group_id', 'filter_all' => 'All sections',
         'fields' => [
             'title'       => ['label' => 'Heading', 'type' => 'text', 'required' => true],
             'description' => ['label' => 'Description (optional)', 'type' => 'textarea', 'rows' => 3],
