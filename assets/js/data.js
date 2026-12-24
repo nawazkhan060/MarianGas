@@ -887,11 +887,11 @@ window.MARIAN_DATA = {
       description: "Complete LPG storage and supply system with Dual Vaporizers and Dual-Stream Gas Trains, designed for a gas consumption capacity of 150 kg/hr. Application: Industrial Bakery, ensuring reliable, continuous and uninterrupted LPG supply and operational flexibility."
     },
     {
-      title: "Twin Compact Water-Bath Vaporizer Skid",
+      title: "Twin Compact LPG Water-Bath Vaporizer Skid with Flameproof Control Panels",
       sector: "Vaporizers & Gas Banks",
       location: "Industrial Manufacturing Plant",
       image: "installations/WhatsApp Image 2026-12-12 at 9.44.12 AM.jpeg",
-      description: "Dual Vapo Right compact water-bath vaporizers with flameproof control panels, pressure gauges, and redundant regulation."
+      description: "An integrated LPG vaporization system featuring dual hot water-bath compact vaporizers with flameproof control panels and advanced automatic safety features.\nKey Features:\n• Automatic water level control.\n• Automatic heater cut-off in case of low water level.\n• Synchronized LPG liquid inlet arrangement.\n• Each inlet line equipped with a sight glass, Y-type strainer and flanged-end isolation valve.\n• Synchronized outlet arrangement with dual-channel pressure regulation.\n• Complete with safety fittings, pressure gauges and isolation valves.\nAvailable Capacities: 30 kg/hr | 50 kg/hr | 100 kg/hr | 150 kg/hr."
     },
     {
       title: "Ambient Air Draft LPG Vaporizer Complete Skid",
