@@ -74,6 +74,9 @@ function db(): PDO
 function database_error_hint(PDOException $err): string
 {
     $msg = $err->getMessage();
+    if (strpos($msg, '[1698]') !== false || strpos($msg, "'root'@") !== false) {
+        return 'Database login was refused for user "root": on the live server, config.php must use the database user and password you created in the hosting panel (not the XAMPP root user).';
+    }
     if (strpos($msg, '[1045]') !== false) {
         return 'Database login was refused: check the database user and password in config.php.';
     }
