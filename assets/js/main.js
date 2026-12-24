@@ -44,18 +44,6 @@
 
   window.marianEsc = escapeHtml;
 
-  // Product card description: 2-line preview, "Read more" opens the full product pop-up
-  const CARD_DESC_LIMIT = 70;
-  window.marianCardDesc = function (p) {
-    const text = p.desc || p.tag || "";
-    if (!text) return `<div class="mb-3"></div>`;
-    const imgArg = p.image.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    const readMore = text.length > CARD_DESC_LIMIT
-      ? `<button type="button" class="card-read-more" onclick="openMarianPreview({image: '${escapeHtml(imgArg)}'})">Read More...</button>`
-      : "";
-    return `<div class="small mb-3"><span class="card-desc-clamp card-red-desc">${escapeHtml(text)}</span>${readMore}</div>`;
-  };
-
   // 1. Render Top Bar + Navbar + Glowing Bottom Ribbon
   function renderNavbar() {
     const target = document.getElementById("site-header");

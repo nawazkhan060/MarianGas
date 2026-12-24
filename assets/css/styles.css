@@ -1676,13 +1676,6 @@ body {
 }
 
 /* Product card description preview + Read more */
-.card-desc-clamp {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.5;
-}
 
 .card-read-more {
   background: none;
@@ -1723,7 +1716,6 @@ body {
 }
 
 /* Description shown as the red line under the title (cards + pop-up) */
-.card-red-desc,
 .preview-red-desc {
   color: var(--brand-red);
   font-weight: 600;
