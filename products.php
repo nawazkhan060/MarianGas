@@ -24,7 +24,7 @@
     <div class="container py-3 position-relative">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-2 small">
-          <li class="breadcrumb-item"><a href="index.html" class="text-danger text-decoration-none">Home</a></li>
+          <li class="breadcrumb-item"><a href="index.php" class="text-danger text-decoration-none">Home</a></li>
           <li class="breadcrumb-item active text-light text-opacity-75" aria-current="page">Products</li>
         </ol>
       </nav>
@@ -102,7 +102,7 @@
   <div id="site-footer" class="mt-auto"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/data.js"></script>
+  <?php require_once __DIR__ . '/includes/catalog.php'; catalog_script(); ?>
   <script src="assets/js/main.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -118,11 +118,11 @@
             <div class="industrial-card h-100 d-flex flex-column">
               <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">
                 <img src="${safe(p.image)}" alt="${window.marianEsc(p.name)}" loading="lazy" decoding="async">
-                <span class="position-absolute top-0 start-0 m-2 badge bg-danger">${p.category}</span>
+                <span class="position-absolute top-0 start-0 m-2 badge bg-danger">${window.marianEsc(p.category)}</span>
                 <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> Inspect</span></div>
               </div>
               <div class="p-3 d-flex flex-column flex-grow-1">
-                <h6 class="fw-bold mb-1">${p.name}</h6>
+                <h6 class="fw-bold mb-1">${window.marianEsc(p.name)}</h6>
                 <div class="mb-3"></div>
                 <div class="mt-auto pt-2 border-top">
                   <button type="button" class="btn-outline-brand w-100 py-1.5 small"
@@ -186,7 +186,7 @@
                   <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> Inspect</span></div>
                 </div>
                 <div class="p-3 d-flex flex-column flex-grow-1">
-                  <h6 class="fw-bold text-dark mb-1" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">${p.name}</h6>
+                  <h6 class="fw-bold text-dark mb-1" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">${window.marianEsc(p.name)}</h6>
                   <div class="mb-3"></div>
                   <div class="mt-auto pt-2 border-top">
                     <button type="button" class="btn-outline-brand w-100 py-1.5 small"
@@ -237,8 +237,8 @@
               <div class="d-flex align-items-center gap-3">
                 <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill fw-bold">${String(idx + 1).padStart(2, "0")}</span>
                 <div>
-                  <div class="fw-bold text-dark small">${item.name}</div>
-                  <div class="text-secondary" style="font-size: 0.72rem;">${item.category}</div>
+                  <div class="fw-bold text-dark small">${window.marianEsc(item.name)}</div>
+                  <div class="text-secondary" style="font-size: 0.72rem;">${window.marianEsc(item.category)}</div>
                 </div>
               </div>
               <a href="https://wa.me/${DATA.company.whatsappNumber}?text=${encodeURIComponent("Quote request for: " + item.name)}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-brand text-nowrap px-3">

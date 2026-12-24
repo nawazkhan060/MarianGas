@@ -1,1 +1,4 @@
 /videos/
+
+# Real credentials — never commit
+config.php

@@ -153,7 +153,7 @@
             </p>
           </div>
           <div class="d-flex flex-wrap gap-3 mt-4">
-            <a href="about.html" class="btn-brand px-4 py-2.5">
+            <a href="about.php" class="btn-brand px-4 py-2.5">
               Read Our Story <i class="bi bi-arrow-right"></i>
             </a>
             <a href="#contact" class="btn-outline-brand px-4 py-2.5">
@@ -229,7 +229,7 @@
               and Compressed Air systems, Mr. Marian Francis has personally guided more than <strong
                 class="text-dark">2,800 industrial and commercial installations</strong>.
             </p>
-            <a href="about.html#founder-profile" class="btn-outline-brand px-4 py-2">
+            <a href="about.php#founder-profile" class="btn-outline-brand px-4 py-2">
               More About Leadership <i class="bi bi-arrow-right"></i>
             </a>
           </div>
@@ -256,7 +256,7 @@
           <button class="slider-nav-btn" id="prodNextBtn" type="button" aria-label="Next products">
             <i class="bi bi-chevron-right"></i>
           </button>
-          <a href="products.html" class="btn-brand px-3 py-2 text-nowrap">
+          <a href="products.php" class="btn-brand px-3 py-2 text-nowrap">
             View All Products <i class="bi bi-grid-3x3-gap-fill"></i>
           </a>
         </div>
@@ -301,7 +301,7 @@
           <button class="slider-nav-btn" id="instNextBtn" type="button" aria-label="Next installations">
             <i class="bi bi-chevron-right"></i>
           </button>
-          <a href="installations.html" class="btn-brand px-3 py-2 text-nowrap">
+          <a href="installations.php" class="btn-brand px-3 py-2 text-nowrap">
             All Installations <i class="bi bi-images"></i>
           </a>
         </div>
@@ -500,7 +500,7 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/data.js"></script>
+  <?php require_once __DIR__ . '/includes/catalog.php'; catalog_script(); ?>
   <script src="assets/js/main.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -513,12 +513,12 @@
         .map((slide, idx) => `
           <div class="carousel-item hero-slide-item ${idx === 0 ? "active" : ""}">
             <img src="${safe(slide.image)}" class="hero-slide-bg" alt="" aria-hidden="true">
-            <img src="${safe(slide.image)}" class="hero-slide-img" alt="${slide.title}">
+            <img src="${safe(slide.image)}" class="hero-slide-img" alt="${window.marianEsc(slide.title)}">
             <div class="hero-overlay">
               <div class="container">
                 <div class="d-flex flex-wrap gap-2">
                   <a href="#contact" class="btn-brand px-4 py-2.5">Request Quote <i class="bi bi-arrow-right"></i></a>
-                  <a href="contact.html" class="btn btn-light text-dark fw-semibold px-4 py-2.5 rounded-3">Contact Us</a>
+                  <a href="contact.php" class="btn btn-light text-dark fw-semibold px-4 py-2.5 rounded-3">Contact Us</a>
                 </div>
               </div>
             </div>
@@ -549,11 +549,11 @@
             <div class="industrial-card h-100 d-flex flex-column">
               <div class="product-img-frame" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">
                 <img src="${safe(p.image)}" alt="${window.marianEsc(p.name)}" loading="lazy" decoding="async">
-                <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75">${p.category}</span>
+                <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75">${window.marianEsc(p.category)}</span>
                 <div class="product-inspect-overlay"><span class="product-inspect-pill"><i class="bi bi-arrows-fullscreen"></i> Inspect</span></div>
               </div>
               <div class="p-3 d-flex flex-column flex-grow-1">
-                <h6 class="fw-bold text-dark mb-1" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">${p.name}</h6>
+                <h6 class="fw-bold text-dark mb-1" style="cursor:pointer;" onclick="openMarianPreview({image: '${p.image}'})">${window.marianEsc(p.name)}</h6>
                 <div class="mb-3"></div>
                 <div class="mt-auto pt-2 border-top">
                   <button type="button" class="btn-outline-brand w-100 py-1.5 small"
@@ -584,11 +584,11 @@
       const sectorCardHtml = (s, idx) => `
         <div class="sector-slider-item">
           <div class="sector-light-card d-flex gap-3 align-items-start">
-            <div class="sector-icon-badge"><i class="bi ${s.icon}"></i></div>
+            <div class="sector-icon-badge"><i class="bi ${window.marianEsc(s.icon)}"></i></div>
             <div>
               <div class="text-danger fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.08em;">SECTOR ${String(idx + 1).padStart(2, "0")}</div>
-              <h6 class="fw-bold text-dark ${s.desc ? "mb-1" : "mb-0"}">${s.title}</h6>
-              ${s.desc ? `<p class="text-secondary small mb-0" style="line-height: 1.55;">${s.desc}</p>` : ""}
+              <h6 class="fw-bold text-dark ${s.desc ? "mb-1" : "mb-0"}">${window.marianEsc(s.title)}</h6>
+              ${s.desc ? `<p class="text-secondary small mb-0" style="line-height: 1.55;">${window.marianEsc(s.desc)}</p>` : ""}
             </div>
           </div>
         </div>

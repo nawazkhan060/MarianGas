@@ -29,7 +29,7 @@
     <div class="container py-3 position-relative">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-2 small">
-          <li class="breadcrumb-item"><a href="index.html" class="text-danger text-decoration-none">Home</a></li>
+          <li class="breadcrumb-item"><a href="index.php" class="text-danger text-decoration-none">Home</a></li>
           <li class="breadcrumb-item active text-light text-opacity-75" aria-current="page">About Us</li>
         </ol>
       </nav>
@@ -211,7 +211,7 @@
   <div id="site-footer" class="mt-auto"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/data.js"></script>
+  <?php require_once __DIR__ . '/includes/catalog.php'; catalog_script(); ?>
   <script src="assets/js/main.js"></script>
 </body>
 

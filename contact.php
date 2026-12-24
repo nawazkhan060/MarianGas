@@ -31,7 +31,7 @@
         <div class="col-lg-7">
           <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-2 small">
-              <li class="breadcrumb-item"><a href="index.html"
+              <li class="breadcrumb-item"><a href="index.php"
                   class="text-danger fw-semibold text-decoration-none">Home</a></li>
               <li class="breadcrumb-item active text-secondary" aria-current="page">Contact Us</li>
             </ol>
@@ -301,7 +301,7 @@
   <div id="site-footer" class="mt-auto"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/data.js"></script>
+  <?php require_once __DIR__ . '/includes/catalog.php'; catalog_script(); ?>
   <script src="assets/js/main.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {

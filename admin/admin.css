@@ -1,0 +1,32 @@
+:root { --brand-red: #c81e1e; }
+
+.admin-body { background: #f4f5f7; min-height: 100vh; }
+
+.admin-topbar { background: #111827; position: sticky; top: 0; z-index: 1030; }
+
+.admin-sidebar { background: #ffffff; border-right: 1px solid #e5e7eb; }
+@media (min-width: 992px) {
+  .admin-sidebar { width: 240px; min-height: calc(100vh - 56px); flex-shrink: 0; position: sticky; top: 56px; align-self: flex-start; }
+}
+.admin-sidebar .nav-link { color: #374151; padding: 0.6rem 1.25rem; display: flex; gap: 0.6rem; align-items: center; border-left: 3px solid transparent; }
+.admin-sidebar .nav-link:hover { background: #f9fafb; color: var(--brand-red); }
+.admin-sidebar .nav-link.active { background: #fef2f2; color: var(--brand-red); border-left-color: var(--brand-red); font-weight: 600; }
+
+.admin-main { min-width: 0; }
+
+.admin-auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.admin-auth-card { width: 100%; max-width: 420px; border-radius: 1rem; }
+.otp-input { letter-spacing: 0.5em; font-weight: 700; font-size: 1.6rem; }
+
+.stat-card { border-radius: 0.9rem; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.08) !important; }
+.stat-icon { width: 40px; height: 40px; border-radius: 10px; background: #fef2f2; color: var(--brand-red); display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+.admin-table td, .admin-table th { padding: 0.65rem 0.9rem; }
+.admin-thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; background: #f3f4f6; }
+.admin-preview { width: 180px; max-height: 140px; object-fit: contain; border-radius: 8px; background: #f3f4f6; border: 1px solid #e5e7eb; }
+.admin-preview-video { width: 100%; max-width: 360px; max-height: 240px; border-radius: 8px; background: #000; display: block; }
+
+.btn-danger { background-color: var(--brand-red); border-color: var(--brand-red); }
+.btn-outline-danger { color: var(--brand-red); border-color: var(--brand-red); }
+.btn-outline-danger:hover { background-color: var(--brand-red); border-color: var(--brand-red); }

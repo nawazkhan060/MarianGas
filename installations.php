@@ -24,7 +24,7 @@
     <div class="container py-3 position-relative">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-2 small">
-          <li class="breadcrumb-item"><a href="index.html" class="text-danger text-decoration-none">Home</a></li>
+          <li class="breadcrumb-item"><a href="index.php" class="text-danger text-decoration-none">Home</a></li>
           <li class="breadcrumb-item active text-light text-opacity-75" aria-current="page">Installations</li>
         </ol>
       </nav>
@@ -105,7 +105,7 @@
   <div id="site-footer" class="mt-auto"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/data.js"></script>
+  <?php require_once __DIR__ . '/includes/catalog.php'; catalog_script(); ?>
   <script src="assets/js/main.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -169,11 +169,11 @@
       const instSectorHtml = (s, idx) => `
         <div class="sector-slider-item">
           <div class="sector-light-card d-flex gap-3 align-items-start">
-            <div class="sector-icon-badge"><i class="bi ${s.icon}"></i></div>
+            <div class="sector-icon-badge"><i class="bi ${window.marianEsc(s.icon)}"></i></div>
             <div>
               <div class="text-danger fw-bold mb-1" style="font-size: 0.72rem; letter-spacing: 0.08em;">SECTOR ${String(idx + 1).padStart(2, "0")}</div>
-              <h6 class="fw-bold text-dark ${s.desc ? "mb-1" : "mb-0"}">${s.title}</h6>
-              ${s.desc ? `<p class="small text-secondary mb-0" style="line-height: 1.55;">${s.desc}</p>` : ""}
+              <h6 class="fw-bold text-dark ${s.desc ? "mb-1" : "mb-0"}">${window.marianEsc(s.title)}</h6>
+              ${s.desc ? `<p class="small text-secondary mb-0" style="line-height: 1.55;">${window.marianEsc(s.desc)}</p>` : ""}
             </div>
           </div>
         </div>

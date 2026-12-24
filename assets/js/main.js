@@ -7,8 +7,8 @@
   if (!DATA) return;
 
   const currentPage = (() => {
-    const path = window.location.pathname.split("/").pop() || "index.html";
-    return path === "" ? "index.html" : path.toLowerCase();
+    const path = window.location.pathname.split("/").pop() || "index.php";
+    return path === "" ? "index.php" : path.toLowerCase();
   })();
 
   function safeUrl(path) {
@@ -51,21 +51,21 @@
 
     const currentHash = window.location.hash.toLowerCase();
     const navItems = [
-      { label: "Home", href: "index.html", icon: "bi-house-door" },
-      { label: "About Us", href: "about.html", icon: "bi-building" },
-      { label: "Founder", href: "about.html#founder-profile", icon: "bi-person-badge" },
-      { label: "Products", href: "products.html", icon: "bi-box-seam" },
-      { label: "Installations", href: "installations.html", icon: "bi-gear-wide-connected" },
-      { label: "Contact Us", href: "contact.html", icon: "bi-telephone" }
+      { label: "Home", href: "index.php", icon: "bi-house-door" },
+      { label: "About Us", href: "about.php", icon: "bi-building" },
+      { label: "Founder", href: "about.php#founder-profile", icon: "bi-person-badge" },
+      { label: "Products", href: "products.php", icon: "bi-box-seam" },
+      { label: "Installations", href: "installations.php", icon: "bi-gear-wide-connected" },
+      { label: "Contact Us", href: "contact.php", icon: "bi-telephone" }
     ];
 
     const linksHtml = navItems
       .map((item) => {
         let isActive = false;
-        if (item.href === "about.html#founder-profile") {
-          isActive = currentPage === "about.html" && currentHash === "#founder-profile";
-        } else if (item.href === "about.html") {
-          isActive = currentPage === "about.html" && currentHash !== "#founder-profile";
+        if (item.href === "about.php#founder-profile") {
+          isActive = currentPage === "about.php" && currentHash === "#founder-profile";
+        } else if (item.href === "about.php") {
+          isActive = currentPage === "about.php" && currentHash !== "#founder-profile";
         } else {
           isActive = currentPage === item.href;
         }
@@ -109,7 +109,7 @@
       <!-- Main Sticky Navbar -->
       <nav class="navbar navbar-expand-lg site-navbar py-2">
         <div class="container">
-          <a class="navbar-brand d-flex align-items-center py-0" href="index.html">
+          <a class="navbar-brand d-flex align-items-center py-0" href="index.php">
             <div class="nav-logo-box">
               <img src="logo.png" alt="Marian Gas Parts & Solutions Logo">
             </div>
@@ -129,7 +129,7 @@
               ${linksHtml}
             </ul>
             <div class="nav-cta-wrap d-flex flex-column flex-lg-row align-items-center gap-2 pb-3 pb-lg-0">
-              <a href="contact.html" class="btn-brand px-3 px-xl-4 py-2 text-nowrap small">
+              <a href="contact.php" class="btn-brand px-3 px-xl-4 py-2 text-nowrap small">
                 <i class="bi bi-chat-square-text-fill"></i> Get Quote
               </a>
             </div>
@@ -187,11 +187,11 @@
             <div class="col-12 col-md-6 col-lg-2">
               <h6 class="footer-heading">Navigation</h6>
               <ul class="list-unstyled d-flex flex-column gap-3 mb-0 align-items-center align-items-md-start">
-                <li><a href="index.html" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>Home</a></li>
-                <li><a href="about.html" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>About Us</a></li>
-                <li><a href="products.html" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>Products</a></li>
-                <li><a href="installations.html" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>Installations</a></li>
-                <li><a href="contact.html" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>Contact Us</a></li>
+                <li><a href="index.php" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>Home</a></li>
+                <li><a href="about.php" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>About Us</a></li>
+                <li><a href="products.php" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>Products</a></li>
+                <li><a href="installations.php" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>Installations</a></li>
+                <li><a href="contact.php" class="footer-link"><i class="bi bi-chevron-right text-danger small"></i>Contact Us</a></li>
               </ul>
             </div>
 
@@ -987,11 +987,11 @@
               <div>
                 <div class="d-flex align-items-center gap-2 mb-1">
                   <span class="sector-icon-badge" style="width: 36px; height: 36px; font-size: 1rem;">
-                    <i class="bi ${group.icon}"></i>
+                    <i class="bi ${escapeHtml(group.icon)}"></i>
                   </span>
-                  <h4 class="font-display fw-bold text-dark mb-0">${group.heading}</h4>
+                  <h4 class="font-display fw-bold text-dark mb-0">${escapeHtml(group.heading)}</h4>
                 </div>
-                <p class="small text-secondary mb-0">${group.description}</p>
+                <p class="small text-secondary mb-0">${escapeHtml(group.description)}</p>
               </div>
               <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-2 fw-semibold">
                 ${group.videos.length} Video${group.videos.length > 1 ? "s" : ""}
@@ -1010,10 +1010,10 @@
                       </div>
                       <div class="marian-video-meta">
                         <div>
-                          <div class="fw-bold text-dark small lh-sm">${vid.title}</div>
+                          <div class="fw-bold text-dark small lh-sm">${escapeHtml(vid.title)}</div>
                           ${vid.desc ? `<div class="small text-muted mt-1" style="line-height: 1.5;">${escapeHtml(vid.desc)}</div>` : ""}
                         </div>
-                        <span class="badge bg-light text-secondary border flex-shrink-0">${vid.tag}</span>
+                        <span class="badge bg-light text-secondary border flex-shrink-0">${escapeHtml(vid.tag)}</span>
                       </div>
                     </div>
                   </div>

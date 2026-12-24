@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Old static links (e.g. products.html) -> new PHP pages
+  RewriteRule ^(index|about|products|installations|contact)\.html$ $1.php [R=301,L,QSA]
+</IfModule>
+
+# Never serve secrets or server-only files
+<FilesMatch "^(config\.php|config\.sample\.php|\.user\.ini|.*\.sql|.*\.md)$">
+  Require all denied
+</FilesMatch>
