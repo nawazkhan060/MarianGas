@@ -2,3 +2,4 @@
 
 # Real credentials — never commit
 config.php
+config.production.php
